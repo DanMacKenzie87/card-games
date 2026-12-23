@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Card Games</title>
-<meta name="theme-color" content="#123A2A">
+<meta name="theme-color" content="#0E3626">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,6 +12,17 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1242x2208.png">
 <style>
 :root{
   --felt:#17513A; --feltD:#0E3626; --feltL:#1F6648; --gold:#D9B45B; --goldD:#B8913A;
@@ -95,6 +106,40 @@ h1{font:700 34px/1.1 var(--serif);margin:0;letter-spacing:.3px}
 .tag.need{background:rgba(192,57,43,.1);color:var(--red)}
 .star{margin-left:auto;flex:none;align-self:flex-start;border:0;background:none;font-size:22px;color:#6B746E;padding:0 2px;line-height:1;opacity:.55}
 .star.on{color:var(--goldD);opacity:1}
+
+
+/* ---------- native app feel ---------- */
+html{overscroll-behavior-y:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-font-smoothing:antialiased}
+input{-webkit-user-select:text;user-select:text}
+.tab{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+.tab[hidden]{display:none}
+.tabH{font:700 32px/1.1 var(--serif);margin:0;padding:calc(env(safe-area-inset-top) + 58px) 2px 14px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;text-align:center;
+  background:rgba(12,46,33,.82);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid rgba(255,255,255,.08);font:700 17px/24px var(--serif);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.topbar.show{opacity:1;transform:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:space-around;
+  padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);background:rgba(10,38,27,.9);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid rgba(255,255,255,.1)}
+.tabbar button{flex:1;max-width:110px;border:0;background:none;color:#9DB8A9;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;font-size:11px;font-weight:600}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--gold)}
+.tabbar button.on svg{fill:rgba(217,180,91,.18)}
+.tabbar button:active svg{transform:scale(.9)}
+.helpCard{background:rgba(0,0,0,.2);border-radius:18px;padding:4px 16px 12px;margin-bottom:14px;color:#D6E8DD;font-size:15px;line-height:1.5}
+.helpCard h3{font:700 19px var(--serif);color:#fff;margin:14px 0 6px}
+.helpCard dt{font-weight:700;color:#fff;margin-top:10px}
+.helpCard dd{margin:0}
+.helpCard p{margin:8px 0}
+.emptyBig{text-align:center;color:#CFE3D7;padding:40px 20px;font-size:15px;line-height:1.5}
+.emptyBig .pc{--w:56px;margin-bottom:14px}
+.scoreRow{background:#FBF8F1;color:#1C211E;border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+.scoreRow h3{margin:0 0 2px;font:700 18px var(--serif)}
+.scoreRow p{margin:0;color:#6B746E;font-size:14px}
+.view.open{animation:pushIn .3s cubic-bezier(.2,.8,.2,1)}
+.view.teach.open{animation:slideUp .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pushIn{from{transform:translateX(36%)}}
 
 /* install helper */
 .inst{background:#FBF8F1;color:#1C211E;border-radius:18px;padding:14px;margin:18px 0 0;box-shadow:0 8px 24px rgba(0,0,0,.28);border:2px solid var(--gold)}
@@ -219,8 +264,9 @@ td.out{text-decoration:line-through;opacity:.5}
 </style>
 </head>
 <body>
+<div class="topbar" id="topbar"><span id="topTitle">Card Games</span></div>
 
-<div class="wrap">
+<main class="tab wrap" id="tab-games">
   <header class="hero">
     <div class="heroFan" id="heroFan"></div>
     <h1>Card Games</h1>
@@ -248,9 +294,21 @@ td.out{text-decoration:line-through;opacity:.5}
   <div class="count"><span id="count"></span><button id="clear" type="button">Reset</button></div>
   <div class="list" id="list"></div>
 
-  <div class="foot">
-    <details>
-      <summary>Card game words, explained</summary>
+</main>
+
+<main class="tab wrap" id="tab-starred" hidden>
+  <h2 class="tabH">Starred</h2>
+  <div class="list" id="starList"></div>
+</main>
+
+<main class="tab wrap" id="tab-scores" hidden>
+  <h2 class="tabH">Scores</h2>
+  <div class="list" id="scoreList"></div>
+</main>
+
+<main class="tab wrap" id="tab-help" hidden>
+  <h2 class="tabH">Help</h2>
+  <div class="helpCard"><h3>Card game words</h3>
       <dl>
         <dt>Trick</dt><dd>Everyone plays one card in turn. The best card wins all of them: that's the trick.</dd>
         <dt>Lead / follow suit</dt><dd>The first card of a trick is the lead. Everyone else must play the same suit if they can.</dd>
@@ -260,13 +318,20 @@ td.out{text-decoration:line-through;opacity:.5}
         <dt>Card order</dt><dd>Unless a game says otherwise, Ace is high: A K Q J 10 … 2.</dd>
         <dt>Who deals</dt><dd>Cut the deck: highest deals. Deal one at a time, clockwise, starting on the dealer's left. The deal passes left each hand.</dd>
       </dl>
-    </details>
-    <details>
-      <summary>Put this on your home screen</summary>
-      <p><b>iPhone:</b> open in Safari (not inside WhatsApp) → Share → <i>Add to Home Screen</i>.<br><b>Android:</b> Chrome menu ⋮ → <i>Add to Home screen</i>.<br>Open it once with signal. After that it works on planes and abroad.</p>
-    </details>
   </div>
-</div>
+  <div class="helpCard"><h3>Keep it on your phone</h3>
+    <p><b>iPhone:</b> open the link in Safari → Share <span class="ico">⬆︎</span> → <b>Add to Home Screen</b> → Add.</p>
+    <p><b>Android:</b> open in Chrome → menu ⋮ → <b>Install app</b> or <b>Add to Home screen</b>.</p>
+    <p>Open it once with signal. After that it works with none: planes, ferries, abroad.</p>
+  </div>
+  <div class="helpCard"><h3>Tips</h3>
+    <p><b>▶ Teach me</b> reads the rules out one step at a time, in big text, and keeps your screen on.</p>
+    <p><b>✎ Scorepad</b> keeps score for you and knows when the game is over.</p>
+    <p>Tap <b>☆</b> on a game to keep it in <b>Starred</b>. Swipe in from the left edge to go back.</p>
+  </div>
+</main>
+
+<nav class="tabbar" id="tabbar"><button type="button" data-tab="games" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="10" height="14" rx="2" transform="rotate(-12 8.5 12)"/><rect x="10.5" y="4" width="10" height="14" rx="2" transform="rotate(10 15.5 11)"/></svg><span>Games</span></button><button type="button" data-tab="starred" class=""><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Starred</span></button><button type="button" data-tab="scores" class=""><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg><span>Scores</span></button><button type="button" data-tab="help" class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span>Help</span></button></nav>
 
 <div class="view" id="game"></div>
 <div class="view teach" id="teach"></div>
@@ -1041,6 +1106,45 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
   } else { return; } // computer: no banner
   box.hidden=false; wireCopy();
 })();
+
+/* ---------- tabs, top bar, swipe back, haptics ---------- */
+let tab="games";
+function tileHTML(g,i){const s=(xg(g).sig||["AS"]).slice(0,3);
+  return `<div class="g" data-id="${g.id}" style="animation-delay:${Math.min(i,8)*35}ms"><div class="sig">${fan(s,14,3).replace(/animation-delay:[^;"]+;?/g,"")}</div>
+  <div style="flex:1;min-width:0"><h3>${esc(g.n)}</h3><p class="why">${esc(g.why)}</p><div class="meta"><span class="tag">${ptext(g)}</span><span class="tag">${TIME[g.t]}</span>${g.need?`<span class="tag need">${esc(g.need)}</span>`:""}</div></div>
+  <button class="star ${favs.has(g.id)?"on":""}" data-fav="${g.id}" aria-label="Star">${favs.has(g.id)?"★":"☆"}</button></div>`;}
+function renderSide(){
+  const sg=GAMES.filter(g=>favs.has(g.id));
+  $("#starList").innerHTML=sg.length?sg.map(tileHTML).join(""):`<div class="emptyBig">${pc("AS")}<br>No favourites yet.<br>Tap <b>☆</b> on any game to keep it here.</div>`;
+  const rows=GAMES.filter(g=>xg(g).score).map(g=>{const d=JSON.parse(localStorage.getItem(spKey(g.id))||"null"); if(!d||!d.started) return "";
+    const {t}=totals(g,d), s=status(g,d,t); return `<div class="scoreRow" data-score="${g.id}"><h3>${esc(g.n)}</h3><p>${esc(d.names.join(", "))} · ${d.rounds.length} round${d.rounds.length===1?"":"s"}</p><p style="color:#17513A;font-weight:600;margin-top:4px">${esc(s.txt)}</p></div>`;}).join("");
+  $("#scoreList").innerHTML=rows||`<div class="emptyBig">${pc("5H")}<br>No games being scored.<br>Open a game and tap <b>✎ Scorepad</b>. Scores stay here until you start a new game.</div>`;
+}
+function setTab(t){
+  tab=t; document.querySelectorAll(".tab").forEach(m=>m.hidden=(m.id!=="tab-"+t));
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  if(t!=="games") renderSide();
+  window.scrollTo(0,0); topbar();
+}
+function topbar(){
+  const names={games:"Card Games",starred:"Starred",scores:"Scores",help:"Help"};
+  $("#topTitle").textContent=names[tab];
+  $("#topbar").classList.toggle("show", tab==="games" ? scrollY>170 : scrollY>40);
+}
+addEventListener("scroll",topbar,{passive:true});
+$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]"); if(!b) return; if(b.dataset.tab===tab){window.scrollTo({top:0,behavior:"smooth"});return;} setTab(b.dataset.tab);});
+document.addEventListener("click",e=>{
+  const r=e.target.closest("[data-score]"); if(r){location.hash=r.dataset.score+"/score";return;}
+  if(e.target.closest("button,[data-id]")&&navigator.vibrate) navigator.vibrate(6);
+  if(e.target.closest("[data-fav]")) setTimeout(renderSide,0);
+},true);
+// swipe in from the left edge to go back (game page, scorepad)
+let ex=null,ey=null;
+["game","score"].forEach(id=>{const v=document.getElementById(id);
+  v.addEventListener("touchstart",e=>{const t=e.touches[0]; if(t.clientX<28){ex=t.clientX;ey=t.clientY;} else ex=null;},{passive:true});
+  v.addEventListener("touchend",e=>{if(ex===null)return; const t=e.changedTouches[0]; if(t.clientX-ex>70&&Math.abs(t.clientY-ey)<60) history.back(); ex=null;},{passive:true});
+});
+addEventListener("hashchange",()=>{ if(!location.hash&&tab!=="games") renderSide(); });
 $("#heroFan").innerHTML=fan(["10S","JH","QC","KD","AS"],13,5);
 render(); route();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
