@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Card Games</title>
-<meta name="theme-color" content="#1F4D3A">
+<meta name="theme-color" content="#123A2A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,117 +14,242 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
-  --felt:#1F4D3A; --felt2:#163A2B; --bg:#F7F4EC; --card:#FFFFFF; --ink:#1E2420; --muted:#66706A;
-  --line:#E3DED2; --red:#B3322A; --chip:#ECE7DA; --chipOn:#1F4D3A; --chipOnInk:#fff; --gold:#C89B3C;
+  --felt:#17513A; --feltD:#0E3626; --feltL:#1F6648; --gold:#D9B45B; --goldD:#B8913A;
+  --paper:#FBF8F1; --ink:#1C211E; --muted:#6B746E; --line:#E6E0D2; --red:#C0392B; --blk:#1B1F1D;
+  --cardW:30px; --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#111613; --card:#1A211D; --ink:#ECEFEA; --muted:#9AA59E; --line:#2A332E; --chip:#232B26; --red:#E0675E; }
-}
+@media (prefers-color-scheme: dark){ :root{ --paper:#151A17; --ink:#ECEFEA; --muted:#9CA79F; --line:#2B3430; } }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-header{background:var(--felt);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font:700 22px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.2px}
-header h1 span{color:#F2D9A0}
-header p{margin:2px 0 10px;color:#CFE0D6;font-size:13px}
-.search{display:flex;gap:8px}
-.search input{flex:1;border:0;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;color:#1E2420}
-.search button{border:0;border-radius:10px;padding:0 12px;background:var(--gold);color:#1E2420;font-weight:700;font-size:14px;white-space:nowrap}
-main{padding:12px 14px calc(env(safe-area-inset-bottom) + 40px);max-width:720px;margin:0 auto}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.quick button{border:2px solid var(--felt);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 8px;font-size:15px;font-weight:700;text-align:left}
-.quick button small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.quick button.on{background:var(--felt);color:#fff}
-.quick button.on small{color:#CFE0D6}
-.flabel{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:10px 0 6px;font-weight:700}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:0;border-radius:999px;padding:7px 13px;background:var(--chip);color:var(--ink);font-size:14px}
-.chip.on{background:var(--chipOn);color:var(--chipOnInk)}
-.count{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;color:var(--muted);font-size:13px}
-.count button{border:0;background:none;color:var(--red);font-size:13px;padding:4px}
-.list{display:grid;gap:10px}
-.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
-.g .suit{flex:none;width:38px;height:50px;border-radius:6px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--bg)}
-.g .suit.r{color:var(--red)}
-.g h3{margin:0 0 2px;font-size:17px}
-.g .why{margin:0;color:var(--muted);font-size:14px}
-.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink)}
-.tag.need{background:#F4E4C1;color:#5A4210}
-@media (prefers-color-scheme: dark){ .tag.need{background:#3A3220;color:#F2D9A0} }
-.star{margin-left:auto;flex:none;border:0;background:none;font-size:22px;color:var(--muted);padding:0 2px;line-height:1}
-.star.on{color:var(--gold)}
-.empty{text-align:center;color:var(--muted);padding:30px 10px}
-/* detail sheet */
-.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
-.sheet.open{display:block}
-.sheet .top{background:var(--felt);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 16px;position:sticky;top:0}
-.sheet .top button{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 14px;font-size:15px}
-.sheet .top .row{display:flex;justify-content:space-between;align-items:center}
-.sheet h2{margin:12px 0 4px;font:700 26px/1.2 Georgia,serif}
-.sheet .top p{margin:0;color:#CFE0D6;font-size:14px}
-.sheet .top .meta .tag{background:rgba(255,255,255,.15);color:#fff}
-.body{padding:8px 18px calc(env(safe-area-inset-bottom) + 40px);max-width:720px;margin:0 auto}
-.body h4{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--felt);margin:20px 0 6px}
-@media (prefers-color-scheme: dark){ .body h4{color:#8CC7A8} }
-.body p{margin:0 0 8px}
-.body ol{margin:0;padding-left:22px}
-.body li{margin-bottom:7px}
-.tip{background:var(--card);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;margin-top:18px;font-size:15px}
-.basics{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:18px;padding:4px 14px}
-.basics summary{font-weight:700;padding:10px 0;cursor:pointer}
-.basics dl{margin:0 0 12px}
-.basics dt{font-weight:700;margin-top:8px}
-.basics dd{margin:0;color:var(--muted);font-size:14px}
-.install{font-size:13px;color:var(--muted);margin-top:18px;line-height:1.5}
+html,body{margin:0;min-height:100%}
+body{font:16px/1.5 var(--sans);color:#fff;background:var(--feltD);
+  background-image:radial-gradient(ellipse at 50% -10%,#24704F 0%,var(--felt) 38%,var(--feltD) 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+
+/* ---------- playing cards ---------- */
+.pc{--w:var(--cardW);width:var(--w);height:calc(var(--w)*1.4);border-radius:calc(var(--w)*.12);background:#fff;color:var(--blk);
+  position:relative;display:inline-block;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.18);border:1px solid #d8d2c4;font-family:var(--serif);vertical-align:top}
+.pc.r{color:var(--red)}
+.pc i{position:absolute;left:calc(var(--w)*.09);top:calc(var(--w)*.05);font-style:normal;font-weight:700;font-size:calc(var(--w)*.3);line-height:1;text-align:center}
+.pc i small{display:block;font-size:calc(var(--w)*.24);margin-top:1px}
+.pc b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)*.5);font-weight:400;padding-left:calc(var(--w)*.14);padding-top:calc(var(--w)*.1)}
+.pc.face b{font-size:calc(var(--w)*.42);font-weight:700}
+.pc.jk b{font-size:calc(var(--w)*.2);font-weight:700;letter-spacing:.5px;writing-mode:vertical-rl;padding:0}
+.pc.jk i{color:var(--goldD)}
+.pc.back{background:#7A1E1E;border:calc(var(--w)*.07) solid #fff;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.16) 0 2px,transparent 2px 6px)}
+.pc.slot{background:transparent;border:1.5px dashed rgba(255,255,255,.45);box-shadow:none;color:rgba(255,255,255,.7)}
+.pc.slot b{font-size:calc(var(--w)*.3);padding:0;font-family:var(--sans)}
+.pc.hl{outline:3px solid var(--gold);outline-offset:1px}
+.pc.dim{opacity:.45}
+.cnt{position:absolute;right:-6px;bottom:-6px;background:var(--gold);color:#1c1c1c;font:700 10px/1 var(--sans);border-radius:999px;padding:3px 5px}
+
+/* ---------- home ---------- */
+.hero{padding:calc(env(safe-area-inset-top) + 26px) 0 8px;text-align:center;position:relative}
+.heroFan{height:118px;position:relative;margin:0 auto 26px;width:220px}
+.heroFan .pc{--w:62px;position:absolute;left:50%;bottom:0;transform-origin:50% 140%;animation:fanIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fanIn{from{transform:translateX(-50%) rotate(0) translateY(30px);opacity:0}}
+h1{font:700 34px/1.1 var(--serif);margin:0;letter-spacing:.3px}
+.hero p{margin:6px 0 0;color:#CFE3D7;font-size:15px}
+.q{font:700 13px/1 var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin:24px 2px 10px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:16px;padding:12px 12px 12px;text-align:left;display:flex;gap:10px;align-items:center;transition:transform .12s,background .2s}
+.who button:active{transform:scale(.97)}
+.who button.on{background:var(--paper);color:var(--ink);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.who .ic{display:flex;flex:none}
+.who .ic .pc{--w:20px;margin-left:-9px}
+.who .ic .pc:first-child{margin-left:0}
+.who strong{display:block;font-size:16px;line-height:1.2}
+.who small{display:block;font-size:12px;opacity:.7}
+.seg{display:flex;background:rgba(0,0,0,.22);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;color:#DDEBE2;border-radius:10px;padding:9px 4px;font-size:14px;font-weight:600}
+.seg button.on{background:var(--paper);color:var(--ink)}
+.tools{display:flex;gap:8px;margin-top:16px}
+.tools input{flex:1;min-width:0;border:0;border-radius:12px;padding:11px 13px;font-size:16px;background:rgba(255,255,255,.95);color:#1c1c1c}
+.tools button{border:0;border-radius:12px;padding:0 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.btnGold{background:var(--gold);color:#1c1c1c}
+.btnGhost{background:rgba(255,255,255,.12);color:#fff}
+.more{margin-top:10px;display:none}
+.more.open{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.1);color:#fff;font-size:14px}
+.chip.on{background:var(--gold);color:#1c1c1c;font-weight:700}
+.count{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}
+.count span{font:700 13px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+.count button{border:0;background:none;color:#CFE3D7;font-size:13px;text-decoration:underline}
+.list{display:grid;gap:12px;padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
+.g{background:#FBF8F1;color:#1C211E;border-radius:18px;padding:14px 14px 14px 12px;display:flex;gap:14px;align-items:center;cursor:pointer;
+   box-shadow:0 6px 18px rgba(0,0,0,.22);animation:rise .45s both;transition:transform .12s}
+.g:active{transform:scale(.985)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.sig{flex:none;width:74px;height:62px;position:relative}
+.sig .pc{--w:34px;position:absolute;left:50%;top:6px;transform-origin:50% 120%}
+.g h3{margin:0 0 2px;font:700 19px/1.2 var(--serif)}
+.g .why{margin:0;color:#6B746E;font-size:14px;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(23,81,58,.1);color:var(--felt);font-weight:600}
+@media (prefers-color-scheme: dark){ .gTop .tag,.view .tag{background:rgba(217,180,91,.14);color:var(--gold)} }
+.tag.need{background:rgba(192,57,43,.1);color:var(--red)}
+.star{margin-left:auto;flex:none;align-self:flex-start;border:0;background:none;font-size:22px;color:#6B746E;padding:0 2px;line-height:1;opacity:.55}
+.star.on{color:var(--goldD);opacity:1}
+@media (prefers-reduced-motion: reduce){*,*::before{animation:none!important;transition:none!important}}
+.empty{text-align:center;color:#CFE3D7;padding:30px 10px}
+.foot{color:#BCD3C5;font-size:13px;line-height:1.55;padding:10px 4px calc(env(safe-area-inset-bottom) + 40px)}
+.foot details{background:rgba(0,0,0,.18);border-radius:14px;padding:4px 14px;margin-bottom:14px}
+.foot summary{font-weight:700;color:#fff;padding:10px 0;cursor:pointer;font-size:15px}
+.foot dt{font-weight:700;color:#fff;margin-top:8px}
+.foot dd{margin:0}
+
+/* ---------- game page ---------- */
+.view{position:fixed;inset:0;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;background:var(--paper);color:var(--ink)}
+.view.open{display:block;animation:slideUp .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideUp{from{transform:translateY(40px)}}
+.gTop{background:radial-gradient(ellipse at 50% 0%,#24704F,var(--felt) 60%,var(--feltD));color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 0 20px;position:relative;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.pill{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 14px;font-size:15px}
+.bigFan{height:120px;position:relative;margin:10px auto 0;width:240px}
+.bigFan .pc{--w:64px;position:absolute;left:50%;bottom:4px;transform-origin:50% 135%;animation:deal .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes deal{from{transform:translate(-50%,-160px) rotate(-30deg);opacity:0}}
+.gTop h2{margin:10px 0 4px;font:700 30px/1.15 var(--serif);text-align:center}
+.gTop .sub{margin:0 auto;color:#D6E8DD;font-size:15px;text-align:center;max-width:520px}
+.gTop .meta{justify-content:center;margin-top:12px}
+.gTop .tag{background:rgba(255,255,255,.14);color:#fff}
+.actions{display:flex;gap:10px;margin-top:18px}
+.actions button{flex:1;border:0;border-radius:14px;padding:12px 8px;font-weight:700;font-size:15px}
+.gBody{padding:6px 0 calc(env(safe-area-inset-bottom) + 50px)}
+.sec{margin-top:24px}
+.sec h4{font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:1.4px;color:var(--felt);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+@media (prefers-color-scheme: dark){ .sec h4{color:var(--gold)} }
+.sec h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec p{margin:0 0 8px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 12px 40px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--felt);color:#fff;font:700 14px/28px var(--sans);text-align:center}
+.first{display:flex;gap:10px;align-items:flex-start;background:rgba(23,81,58,.07);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:15px}
+@media (prefers-color-scheme: dark){ .first{background:rgba(255,255,255,.05)} }
+.callout{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.callout.tip{background:#FFF6DF;color:#4A3A12;border-left:4px solid var(--gold)}
+.callout.eg{background:#EEF5F1;color:#173A2B;border-left:4px solid var(--felt)}
+@media (prefers-color-scheme: dark){ .callout.tip{background:#2A2414;color:#F0DFAF} .callout.eg{background:#16261F;color:#CDE6D8} }
+.callout b{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+
+/* diagrams */
+.dg{background:radial-gradient(ellipse at 50% 0%,#20684A,var(--felt) 70%);border-radius:16px;padding:14px 10px 12px;color:#fff;margin:4px 0 14px;overflow-x:auto;box-shadow:inset 0 2px 8px rgba(0,0,0,.25)}
+.dg .pc{--w:32px}
+.dg .rw{display:flex;align-items:flex-end;justify-content:center;gap:8px;flex-wrap:nowrap;margin:6px 0}
+.dg .grp{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.dg .lab{font-size:11px;color:#D6E8DD;text-align:center;line-height:1.2;max-width:170px}
+.dg .ov{display:flex}
+.dg .ov .pc+.pc{margin-left:-18px}
+.dg .col{display:flex;flex-direction:column}
+.dg .col .pc+.pc{margin-top:-34px}
+.dg .stk{position:relative;width:32px;height:52px}
+.dg .stk .pc{position:absolute;left:0;top:0}
+.dg .stk .pc+.pc{top:10px;left:3px}
+.dg .cap{font-size:12px;color:#D6E8DD;text-align:center;margin-top:8px}
+.dg .gap{width:14px;flex:none}
+.clockD{position:relative;width:290px;height:290px;margin:0 auto}
+.clockD .grp{position:absolute;transform:translate(-50%,-50%)}
+
+/* teach mode */
+.teach{background:var(--feltD);color:#fff;display:none;flex-direction:column}
+.teach.open{display:flex}
+.tHead{padding:calc(env(safe-area-inset-top) + 10px) 16px 6px;display:flex;justify-content:space-between;align-items:center}
+.prog{display:flex;gap:4px;padding:6px 16px 0}
+.prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+.prog i.on{background:var(--gold)}
+.tCard{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 22px;max-width:640px;margin:0 auto;width:100%}
+.tLabel{font:700 13px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.tText{font:400 clamp(22px,6vw,30px)/1.4 var(--serif);animation:rise .35s both}
+.tNav{display:flex;gap:12px;padding:12px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.tNav button{flex:1;border:0;border-radius:16px;padding:16px;font-weight:700;font-size:17px}
+
+/* scorepad */
+.sp{background:var(--paper);color:var(--ink)}
+.spTop{background:var(--felt);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 0 14px}
+.spTop h2{font:700 24px/1.2 var(--serif);margin:10px 0 2px}
+.spTop p{margin:0;color:#D6E8DD;font-size:14px}
+.status{margin:16px 0 0;border-radius:14px;padding:12px 14px;background:#FFF6DF;color:#4A3A12;font-weight:600}
+@media (prefers-color-scheme: dark){ .status{background:#2A2414;color:#F0DFAF} }
+.status.win{background:var(--gold);color:#1c1c1c}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.names span{background:rgba(23,81,58,.1);border-radius:999px;padding:6px 6px 6px 12px;display:flex;align-items:center;gap:6px;font-weight:600}
+@media (prefers-color-scheme: dark){ .names span{background:rgba(255,255,255,.08)} }
+.names span button{border:0;background:rgba(0,0,0,.1);border-radius:50%;width:22px;height:22px;line-height:22px;padding:0;color:inherit}
+.addRow{display:flex;gap:8px}
+.addRow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;background:transparent;color:inherit}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:15px;background:var(--felt);color:#fff}
+.btn.alt{background:rgba(23,81,58,.1);color:var(--felt)}
+@media (prefers-color-scheme: dark){ .btn.alt{background:rgba(255,255,255,.08);color:#fff} }
+.tblWrap{overflow-x:auto;margin-top:16px;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);min-width:64px}
+th{font-size:14px;background:rgba(23,81,58,.06)}
+td:first-child,th:first-child{min-width:34px;color:var(--muted);font-size:12px}
+tr.tot td{font:700 20px var(--serif);border-bottom:0;color:var(--ink)}
+td.lead{color:var(--felt)!important}
+@media (prefers-color-scheme: dark){ td.lead{color:var(--gold)!important} }
+td.out{text-decoration:line-through;opacity:.5}
+.entry td{background:rgba(217,180,91,.12)}
+.entry input{width:100%;max-width:70px;border:1px solid var(--line);border-radius:8px;padding:8px 4px;font-size:17px;text-align:center;background:var(--paper);color:var(--ink)}
+.pm{display:block;margin:4px auto 0;border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline}
+.spBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
 </style>
 </head>
 <body>
-<header>
-  <h1>Card Games <span>♠♥♣♦</span></h1>
-  <p>40 games, mostly needing just one deck. Works offline.</p>
-  <div class="search">
-    <input id="q" type="search" placeholder="Search games…" autocomplete="off">
-    <button id="rand" type="button">🎲 Surprise me</button>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="heroFan" id="heroFan"></div>
+    <h1>Card Games</h1>
+    <p>Rules for 40 games, offline, in your pocket.</p>
+  </header>
+
+  <div class="q">Who's playing?</div>
+  <div class="who" id="who"></div>
+
+  <div class="q">How long have you got?</div>
+  <div class="seg" id="time"></div>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search, e.g. Yaniv" autocomplete="off">
+    <button class="btnGold" id="rand" type="button">Surprise me</button>
+    <button class="btnGhost" id="moreBtn" type="button" aria-label="More filters">⋯</button>
   </div>
-</header>
+  <div class="more" id="more"><div class="chips" id="kinds"></div></div>
 
-<main>
-  <div class="quick">
-    <button type="button" data-quick="couple">👫 Two of us<small>2-player games</small></button>
-    <button type="button" data-quick="family">👨‍👩‍👧‍👦 Family table<small>4 to 8 players</small></button>
-  </div>
-
-  <div class="flabel">Players</div>
-  <div class="chips" id="fPlayers"></div>
-  <div class="flabel">Time</div>
-  <div class="chips" id="fTime"></div>
-  <div class="flabel">Kind of game</div>
-  <div class="chips" id="fKind"></div>
-
-  <div class="count"><span id="count"></span><button id="clear" type="button">Clear filters</button></div>
+  <div class="count"><span id="count"></span><button id="clear" type="button">Reset</button></div>
   <div class="list" id="list"></div>
 
-  <details class="basics">
-    <summary>Card game words, explained</summary>
-    <dl>
-      <dt>Trick</dt><dd>Each player plays one card in turn; the best card wins all of them. Those cards are the "trick".</dd>
-      <dt>Lead / follow suit</dt><dd>The first card of a trick is the lead. Everyone else must play the same suit if they can.</dd>
-      <dt>Trumps</dt><dd>A chosen suit that beats every other suit. If you can't follow suit you may play a trump to win.</dd>
-      <dt>Meld</dt><dd>A set (3 or 4 of the same rank, e.g. 7♣ 7♥ 7♠) or a run (3+ in a row in one suit, e.g. 4♦ 5♦ 6♦).</dd>
-      <dt>Stock / discard pile</dt><dd>The face-down pile you draw from, and the face-up pile cards are thrown onto.</dd>
-      <dt>Card order</dt><dd>Unless a game says otherwise, Ace is high: A K Q J 10 9 … 2.</dd>
-      <dt>Who deals</dt><dd>Cut the deck: highest card deals. Deal one at a time, clockwise, starting on the dealer's left. Pass the deal left each hand.</dd>
-    </dl>
-  </details>
+  <div class="foot">
+    <details>
+      <summary>Card game words, explained</summary>
+      <dl>
+        <dt>Trick</dt><dd>Everyone plays one card in turn. The best card wins all of them: that's the trick.</dd>
+        <dt>Lead / follow suit</dt><dd>The first card of a trick is the lead. Everyone else must play the same suit if they can.</dd>
+        <dt>Trumps</dt><dd>A chosen suit that beats all the others. If you can't follow suit, a trump wins.</dd>
+        <dt>Meld</dt><dd>A set (same rank: 7♣ 7♥ 7♠) or a run (in a row, one suit: 4♦ 5♦ 6♦).</dd>
+        <dt>Stock / discard pile</dt><dd>The face-down pile you draw from, and the face-up pile you throw onto.</dd>
+        <dt>Card order</dt><dd>Unless a game says otherwise, Ace is high: A K Q J 10 … 2.</dd>
+        <dt>Who deals</dt><dd>Cut the deck: highest deals. Deal one at a time, clockwise, starting on the dealer's left. The deal passes left each hand.</dd>
+      </dl>
+    </details>
+    <details>
+      <summary>Put this on your home screen</summary>
+      <p><b>iPhone:</b> open in Safari (not inside WhatsApp) → Share → <i>Add to Home Screen</i>.<br><b>Android:</b> Chrome menu ⋮ → <i>Add to Home screen</i>.<br>Open it once with signal. After that it works on planes and abroad.</p>
+    </details>
+  </div>
+</div>
 
-  <p class="install"><b>Keep it on your phone:</b> iPhone: open in Safari → Share → <i>Add to Home Screen</i>. Android: Chrome menu ⋮ → <i>Add to Home screen</i>. Open it once with signal. After that it works on planes and abroad. Tap ☆ to star favourites.</p>
-</main>
-
-<div class="sheet" id="sheet" aria-modal="true" role="dialog"></div>
+<div class="view" id="game"></div>
+<div class="view teach" id="teach"></div>
+<div class="view sp" id="score"></div>
 
 <script>
-// p: [min,max] players. t: q (under 10 min), m (10-30), l (30+). k: kinds. need: extra kit beyond one standard deck.
 const GAMES = [
 /* ---------------- TWO PLAYERS ---------------- */
 {id:"gin-rummy",n:"Gin Rummy",p:[2,2],t:"l",k:["strategy","classic"],need:"Pen & paper",
@@ -528,91 +653,322 @@ const GAMES = [
  tip:"Save empty spaces for burying low cards that are blocking things."}
 ];
 
-const SUITS = [["♠",0],["♥",1],["♣",0],["♦",1]];
-const TIME_LABEL = {q:"Under 10 min",m:"10–30 min",l:"30 min +"};
-const KINDS = {family:"Family",kids:"Kids",party:"Party",strategy:"Thinky",fast:"Fast & loud",classic:"Classics",solo:"On my own"};
 
-const state = {players:null, time:null, kind:null, starred:false, q:"", quick:null};
-let favs = new Set(JSON.parse(localStorage.getItem("cg-favs")||"[]"));
-const $ = s => document.querySelector(s);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const playersText = g => g.p[0]===g.p[1] ? `${g.p[0]} player${g.p[0]>1?"s":""}` : `${g.p[0]}–${g.p[1]} players`;
+/* ---- extra per game: signature cards, who goes first, extra rules, worked example, scorepad, diagram ---- */
+const X = {
+ "gin-rummy":{sig:["7S","8S","9S"],first:"The non-dealer may take the first face-up card. If they don't want it, the dealer may. If neither does, the non-dealer draws from the stock and play carries on.",
+   more:["If only 2 cards are left in the stock and nobody has knocked, the hand is a draw. Shuffle and redeal."],
+   eg:"You knock holding 7♠ 8♠ 9♠, K♣ K♦ K♥ and loose cards A, 2, 3, 4 (deadwood 10). Your opponent's deadwood after laying off is 25. You score 25 − 10 = 15.",
+   score:{dir:"high",end:"target",n:100},dg:"gin"},
+ "cribbage":{sig:["5H","JC","5S"],first:"Cut the deck: lowest card deals first, and the deal alternates every hand. The non-dealer plays first in the pegging.",
+   more:["When nobody can play, the last card scores 1 for 'Go' (2 if it makes exactly 31), and the count restarts at 0 with the other player."],
+   eg:"Your hand is 5♥ 5♠ 4♦ J♣ and the starter is 6♣. Fifteens: J+5, J+5, 4+5+6, 4+5+6 = 8. The pair of 5s = 2. Runs: 4-5-6 twice = 6. Jack matching the starter's suit = 1. Total 17.",
+   score:{dir:"high",end:"target",n:121},dg:"cribbage"},
+ "speed":{sig:["6D","7C","8H"],first:"Nobody: you both flip and play at once.",dg:"speed"},
+ "german-whist":{sig:["QH","AH"],first:"The non-dealer leads the first trick. After that, whoever won the last trick leads.",score:{dir:"high",end:"target",n:5,unit:"hands won"}},
+ "gops":{sig:["KD","7S","9C"],first:"Nobody: you both reveal at the same time.",score:{dir:"high",end:"none"}},
+ "casino":{sig:["10D","2S"],first:"The player to the dealer's left.",score:{dir:"high",end:"target",n:21}},
+ "spite-malice":{sig:["AH","2C","KS"],first:"Whoever has the higher top card on their pay-off pile goes first.",dg:"spite"},
+ "beggar":{sig:["JH","QS","KC","AD"],first:"The player to the dealer's left."},
+ "kings-corner":{sig:["KH","QS","JD"],first:"The player to the dealer's left.",score:{dir:"low",end:"none"},dg:"kings"},
+ "golf6":{sig:["2C","KH","KS"],first:"The player to the dealer's left.",
+   eg:"Columns K/K = 0 (a pair), 2/7 = −2 + 7 = 5, Q/A = 10 + 1 = 11. Total 16 for the hole.",
+   score:{dir:"low",end:"rounds",n:9,neg:true},dg:"golf6"},
+ "ratscrew":{sig:["7H","KS","7C"],first:"The player to the dealer's left."},
+ "war":{sig:["AS","AD"]},
+ "crazy-eights":{sig:["8H","8S"],first:"The player to the dealer's left.",more:["If the stock runs out, turn the discard pile over (keeping the top card) to make a new one."],score:{dir:"low",end:"none"}},
+ "knockout-whist":{sig:["QD","KD","AD"],first:"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads."},
+ "rummy":{sig:["4H","4C","4S"],first:"The player to the dealer's left.",more:["If the stock runs out, turn the discard pile over (without shuffling) to make a new stock."],score:{dir:"high",end:"target",n:100}},
+ "palace":{sig:["2H","10S","AC"],first:"The player to the dealer's left. A popular alternative: whoever holds a 3 starts.",dg:"palace"},
+ "yaniv":{sig:["JK","AH","2S"],
+   eg:"You call 'Yaniv' with A + 2 + 2 = 5. Someone else has Joker + 4 = 4. Assaf! You score 30 + 5 = 35, they score 4, everyone else scores their hand.",
+   score:{dir:"low",end:"out",n:200,yaniv:true},dg:"yaniv"},
+ "frustration":{sig:["7H","7C","JK","4D"],
+   eg:"Round 2 (one set + one run): 7♥ 7♣ 7♠ and 4♦ 5♦ 6♦ 7♦ is a contract. A Joker could stand in for any one of those cards.",
+   score:{dir:"low",end:"rounds",n:7},dg:"frustration"},
+ "go-fish":{sig:["7H","7S","7D","7C"],first:"The player to the dealer's left."},
+ "snap":{sig:["QH","QS"],first:"The player to the dealer's left."},
+ "slapjack":{sig:["5C","JH"],first:"The player to the dealer's left."},
+ "pairs":{sig:["9D","XX","9C"],first:"The youngest player."},
+ "old-maid":{sig:["QS","XX"],first:"The player to the dealer's left draws first."},
+ "sevens":{sig:["6D","7D","8D"],first:"Whoever holds the 7♦."},
+ "oh-hell":{sig:["3S","AH","KH"],first:"The player to the dealer's left bids first and leads the first trick. After that, whoever won the last trick leads.",
+   eg:"Bid 2, won 2: score 12. Bid 0, won 0: score 10. Bid 3, won 2: score 0.",
+   score:{dir:"high",end:"none"}},
+ "cheat":{sig:["AH","XX","XX"],first:"The player to the dealer's left."},
+ "spoons":{sig:["9H","9C","9S"],first:"The dealer starts the passing."},
+ "president":{sig:["2S","2H"]},
+ "racing-demon":{sig:["AH","AS","AC","AD"],first:"Everyone at once: someone shouts 'Go!'",score:{dir:"high",end:"none"},dg:"demon"},
+ "chase-ace":{sig:["AS","KC"],first:"The player to the dealer's left."},
+ "blackjack":{sig:["AS","KH"]},
+ "durak":{sig:["9C","JC","6H"],first:"In the first hand, whoever holds the lowest trump attacks first. After that, play moves to the left."},
+ "hearts":{sig:["QS","AH"],first:"Whoever holds the 2♣ leads it to the first trick. After that, whoever won the last trick leads.",
+   more:["On the first trick you can't play a heart or the Q♠ unless you have nothing else."],
+   eg:"You took 4 hearts and the Q♠ this hand: 4 + 13 = 17 points against you.",
+   score:{dir:"low",end:"ends",n:100}},
+ "whist":{sig:["KS","AS","4S"],first:"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads.",score:{dir:"high",end:"target",n:5,teams:true}},
+ "spades":{sig:["AS","2S"],first:"The player to the dealer's left bids first and leads the first trick.",
+   eg:"You bid 4 and your partner bids 3, so your target is 7. You take 8 tricks: 70 + 1 = 71, plus 1 bag.",
+   score:{dir:"high",end:"target",n:500,teams:true,neg:true}},
+ "euchre":{sig:["JC","JS"],first:"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads.",
+   more:["When the dealer picks up the turned card, they discard any one card face down.",
+         "GOING ALONE: the player who chose trumps may say 'alone'. Their partner puts their cards face down and sits the hand out."],
+   score:{dir:"high",end:"target",n:10,teams:true}},
+ "klondike":{sig:["KS","QH","JC"],dg:"klondike"},
+ "golf-solo":{sig:["4H","5S","6D"],dg:"golfsolo"},
+ "clock":{sig:["XX","KS"],dg:"clock"},
+ "aces-up":{sig:["AS","AH"],dg:"acesup"}
+};
 
-function chip(el, label, active, onClick){
-  const b = document.createElement("button");
-  b.type="button"; b.className="chip"+(active?" on":""); b.textContent=label; b.onclick=onClick; el.appendChild(b);
+/* ---------- card rendering ---------- */
+const SUIT={S:"♠",H:"♥",D:"♦",C:"♣"};
+function pc(code,cls=""){
+  if(code==="XX") return `<span class="pc back ${cls}"></span>`;
+  if(code.startsWith("--")) return `<span class="pc slot ${cls}"><b>${code.slice(2)||""}</b></span>`;
+  if(code==="JK") return `<span class="pc jk ${cls}"><i>★</i><b>JOKER</b></span>`;
+  const r=code.slice(0,-1), s=code.slice(-1), red=(s==="H"||s==="D");
+  const face="JQK".includes(r);
+  return `<span class="pc ${red?"r":""} ${face?"face":""} ${cls}"><i>${r}<small>${SUIT[s]}</small></i><b>${face?r:SUIT[s]}</b></span>`;
 }
-function renderFilters(){
-  const fp=$("#fPlayers"), ft=$("#fTime"), fk=$("#fKind");
-  fp.innerHTML=ft.innerHTML=fk.innerHTML="";
-  [[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6+"]].forEach(([v,l])=>chip(fp,l,state.players===v,()=>{state.quick=null;state.players=state.players===v?null:v;render();}));
-  Object.entries(TIME_LABEL).forEach(([v,l])=>chip(ft,l,state.time===v,()=>{state.time=state.time===v?null:v;render();}));
-  chip(fk,"★ Starred",state.starred,()=>{state.starred=!state.starred;render();});
-  Object.entries(KINDS).forEach(([v,l])=>chip(fk,l,state.kind===v,()=>{state.kind=state.kind===v?null:v;render();}));
-  document.querySelectorAll("[data-quick]").forEach(b=>b.classList.toggle("on",state.quick===b.dataset.quick));
+function fan(codes,spread,lift){
+  const n=codes.length, mid=(n-1)/2;
+  return codes.map((c,i)=>{const a=(i-mid)*spread, y=Math.abs(i-mid)*lift;
+    return pc(c).replace('class="pc','style="transform:translateX(-50%) translateY('+y+'px) rotate('+a+'deg);animation-delay:'+(i*70)+'ms" class="pc');}).join("");
 }
-function matches(g){
-  if(state.quick==="couple" && !(g.p[0]<=2 && g.p[1]>=2)) return false;
-  if(state.quick==="family" && !(g.p[1]>=4 && g.p[0]<=5)) return false;
-  if(state.players){ const n=state.players; if(n===6){ if(g.p[1]<6) return false; } else if(n<g.p[0]||n>g.p[1]) return false; }
-  if(state.time && g.t!==state.time) return false;
-  if(state.kind && !g.k.includes(state.kind)) return false;
-  if(state.starred && !favs.has(g.id)) return false;
-  if(state.q){ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,""); if(!norm(g.n+" "+(g.aka||"")+" "+g.why).includes(norm(state.q))) return false; }
+
+/* ---------- diagrams ---------- */
+const G=(lab,inner)=>`<div class="grp">${inner}${lab?`<div class="lab">${lab}</div>`:""}</div>`;
+const ov=cs=>`<div class="ov">${cs.map(c=>pc(c)).join("")}</div>`;
+const col=cs=>`<div class="col">${cs.map(c=>pc(c)).join("")}</div>`;
+const stk=(a,b)=>`<div class="stk">${pc(a)}${pc(b)}</div>`;
+const pile=(c,n)=>`<span style="position:relative;display:inline-block">${pc(c)}${n?`<span class="cnt">${n}</span>`:""}</span>`;
+const row=(...g)=>`<div class="rw">${g.join("")}</div>`;
+const DG={
+ palace:()=>row(G("Stock",pile("XX")),`<div class="gap"></div>`,G("Play pile",pc("6C")))+
+   row(G("Each player: 3 face down, with 3 face up on top",`<div class="ov" style="gap:12px">${stk("XX","10S")}${stk("XX","2H")}${stk("XX","AC")}</div>`))+
+   row(G("…and 3 cards in your hand",ov(["5H","9C","KD"])))+`<div class="cap">Swap hand cards with face-up ones before you start.</div>`,
+ klondike:()=>row(G("Foundations (A→K)",`<div class="ov" style="gap:4px">${pc("--A")}${pc("--A")}${pc("--A")}${pc("--A")}</div>`),`<div class="gap"></div>`,G("Stock",pile("XX")))+
+   `<div class="rw" style="align-items:flex-start;gap:4px">${[0,1,2,3,4,5,6].map(i=>col([...Array(i).fill("XX"),["KS","QH","5C","9D","JC","3H","8S"][i]])).join("")}</div><div class="cap">7 columns: 1 to 7 cards, only the top one face up.</div>`,
+ kings:()=>`<div style="display:grid;grid-template-columns:repeat(3,auto);gap:10px;justify-content:center;align-items:center">
+   ${G("",pc("--K"))}${G("",pc("9H"))}${G("",pc("--K"))}${G("",pc("4S"))}${G("Deck",pile("XX"))}${G("",pc("JD"))}${G("",pc("--K"))}${G("",pc("6C"))}${G("",pc("--K"))}</div>
+   <div class="cap">4 cards in a cross. The corners are for Kings only.</div>`,
+ golf6:()=>`<div style="display:grid;grid-template-columns:repeat(3,auto);gap:8px;justify-content:center">${["XX","7H","XX","XX","XX","KC"].map(c=>pc(c)).join("")}</div>
+   <div class="cap">Your 6 cards in two rows of three. Turn up any two.</div>`,
+ speed:()=>row(G("Their stock (15)",pile("XX",15)),G("Their hand",ov(["XX","XX","XX","XX","XX"])))+
+   row(G("Side pile",pile("XX",5)),G("Play",pc("7D")),G("Play",pc("JS")),G("Side pile",pile("XX",5)))+
+   row(G("Your hand (max 5)",ov(["3C","8H","8S","QD","6C"])),G("Your stock (15)",pile("XX",15))),
+ cribbage:()=>row(G("Deal 6 each",ov(["5H","5S","4D","JC","9S","KH"])))+
+   row(G("Keep 4",ov(["5H","5S","4D","JC"])),`<div class="gap"></div>`,G("2 to the crib",ov(["9S","KH"])),`<div class="gap"></div>`,G("Starter",pc("6C")))+
+   `<div class="cap">The crib is a bonus hand for the dealer.</div>`,
+ spite:()=>row(G("Centre: build A→Q",`<div class="ov" style="gap:6px">${pc("3H")}${pc("AC")}${pc("--")}${pc("--")}</div>`))+
+   row(G("Your pay-off (20)",pile("8D",20)),G("Your hand",ov(["4C","KS","2D","9H","JC"])))+
+   row(G("Your 4 discard piles",`<div class="ov" style="gap:6px">${pc("QH")}${pc("7S")}${pc("--")}${pc("--")}</div>`)),
+ demon:()=>row(G("Centre: Aces, built up by everyone",`<div class="ov" style="gap:6px">${pc("2H")}${pc("AS")}${pc("--")}${pc("--")}</div>`))+
+   row(G("Your demon (13)",pile("6D",13)),G("Your row of 4",`<div class="ov" style="gap:6px">${pc("9C")}${pc("8H")}${pc("KS")}${pc("4D")}</div>`))+
+   row(G("Hand",pile("XX")),G("Turn 3 at a time",ov(["5C","JD","3S"]))),
+ yaniv:()=>row(G("Previous player threw",`<div class="ov">${pc("4H","hl")}${pc("5H","dim")}${pc("JK","dim")}${pc("7H","hl")}</div>`))+
+   `<div class="cap">You may take the 4 or the 7, not the middle cards.</div>`+
+   row(G("Your hand: 1 + 2 + 2 = 5 → you may call Yaniv",ov(["AC","2S","2D"]))),
+ frustration:()=>row(G("Set",ov(["7H","7C","7S"])),`<div class="gap"></div>`,G("Run",ov(["4D","5D","JK","7D"])))+`<div class="cap">Round 2 contract: one set + one run (Joker as the 6♦).</div>`,
+ gin:()=>row(G("Run",ov(["7S","8S","9S"])),G("Set",ov(["KC","KD","KH"])),G("Deadwood = 10",ov(["AC","2H","3D","4S"])))+`<div class="cap">10 or less in loose cards → you may knock.</div>`,
+ golfsolo:()=>`<div class="rw" style="align-items:flex-start;gap:4px">${[["2S","9H","QC","5D","7S"],["KH","4C","8D","JS","3H"],["6C","AS","10H","2D","9C"],["5H","QD","3C","8S","JH"],["10S","7D","KC","4H","6S"],["AD","8C","3S","QH","10D"],["9S","5C","JD","2H","KD"]].map(col).join("")}</div>`+
+   row(G("Stock",pile("XX")),G("Waste",pc("6D")))+`<div class="cap">The waste card is 6♦, so the 7♠ (bottom of the first column) can go on it: one higher.</div>`,
+ acesup:()=>`<div class="rw" style="align-items:flex-start">${[["9S","4H"],["KD","JD"],["2C","AS"],["7H","QH"]].map(col).join("")}</div><div class="cap">4♥ and Q♥ are both on top and the same suit: discard the lower one, the 4♥.</div>`,
+ clock:()=>{const labs=["A","2","3","4","5","6","7","8","9","10","J","Q"];let h="";
+   for(let i=0;i<12;i++){const a=(i+1)/12*2*Math.PI, x=145+118*Math.sin(a), y=145-118*Math.cos(a);
+     h+=`<div class="grp" style="left:${x}px;top:${y}px">${pc("XX")}<div class="lab">${labs[i]}</div></div>`;}
+   return `<div class="clockD">${h}<div class="grp" style="left:145px;top:145px">${pc("XX")}<div class="lab">K</div></div></div><div class="cap">12 piles round the clock, Kings in the middle.</div>`;}
+};
+
+/* ---------- state ---------- */
+const TIME={q:"Under 10 min",m:"10–30 min",l:"30 min +"};
+const KINDS={family:"Family",kids:"Kids",party:"Party",strategy:"Thinky",fast:"Fast & loud",classic:"Classics",solo:"On my own"};
+const WHO=[["solo","Just me","Patience games",["KS","QH"]],["two","Two of us","2-player games",["AH","AS"]],["small","3 or 4","Small groups",["7C","7D","7H"]],["big","5 or more","Family & parties",["2S","2C","2D","2H"]]];
+const st={who:null,time:null,kind:null,starred:false,q:""};
+let favs=new Set(JSON.parse(localStorage.getItem("cg-favs")||"[]"));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ptext=g=>g.p[0]===g.p[1]?`${g.p[0]} player${g.p[0]>1?"s":""}`:`${g.p[0]}–${g.p[1]} players`;
+const xg=g=>X[g.id]||{};
+
+function okWho(g){
+  const [a,b]=g.p;
+  if(st.who==="solo") return a===1;
+  if(st.who==="two") return a<=2&&b>=2;
+  if(st.who==="small") return a<=4&&b>=3;
+  if(st.who==="big") return b>=5;
   return true;
 }
-function filtered(){ return GAMES.filter(matches); }
-function render(){
-  renderFilters();
-  const list=$("#list"), res=filtered();
-  $("#count").textContent = `${res.length} game${res.length===1?"":"s"}`;
-  $("#clear").style.visibility = (state.players||state.time||state.kind||state.starred||state.q||state.quick)?"visible":"hidden";
-  if(!res.length){ list.innerHTML='<div class="empty">No games match. Try removing a filter.</div>'; return; }
-  list.innerHTML = res.map(g=>{
-    const i = GAMES.indexOf(g)%4, [s,r]=SUITS[i];
-    return `<div class="g" data-id="${g.id}">
-      <div class="suit${r?" r":""}">${s}</div>
-      <div style="flex:1;min-width:0"><h3>${esc(g.n)}</h3><p class="why">${esc(g.why)}</p>
-        <div class="meta"><span class="tag">${playersText(g)}</span><span class="tag">${TIME_LABEL[g.t]}</span>${g.need?`<span class="tag need">${esc(g.need)}</span>`:""}</div></div>
-      <button class="star${favs.has(g.id)?" on":""}" data-star="${g.id}" aria-label="Star">${favs.has(g.id)?"★":"☆"}</button>
-    </div>`;}).join("");
+function matches(g){
+  if(!okWho(g)) return false;
+  if(st.time&&g.t!==st.time) return false;
+  if(st.kind&&!g.k.includes(st.kind)) return false;
+  if(st.starred&&!favs.has(g.id)) return false;
+  if(st.q){const n=s=>s.toLowerCase().replace(/[^a-z0-9]/g,""); if(!n(g.n+" "+(g.aka||"")+" "+g.why).includes(n(st.q))) return false;}
+  return true;
 }
-function toggleFav(id){ favs.has(id)?favs.delete(id):favs.add(id); localStorage.setItem("cg-favs",JSON.stringify([...favs])); }
-function openGame(id){
-  const g=GAMES.find(x=>x.id===id); if(!g) return closeSheet();
-  const sh=$("#sheet");
-  sh.innerHTML = `<div class="top"><div class="row"><button type="button" id="back">‹ All games</button>
-     <button type="button" id="sstar">${favs.has(g.id)?"★ Starred":"☆ Star"}</button></div>
-     <h2>${esc(g.n)}</h2><p>${esc(g.why)}</p>
-     <div class="meta"><span class="tag">${playersText(g)}</span><span class="tag">${TIME_LABEL[g.t]}</span>${g.need?`<span class="tag">Needs: ${esc(g.need)}</span>`:`<span class="tag">One standard deck</span>`}</div></div>
-   <div class="body">
-     <h4>Setup</h4><p>${esc(g.setup)}</p>
-     <h4>How to play</h4><ol>${g.play.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
-     <h4>Winning</h4><p>${esc(g.win)}</p>
-     ${g.tip?`<div class="tip">💡 ${esc(g.tip)}</div>`:""}
-   </div>`;
-  sh.classList.add("open"); sh.scrollTop=0; document.body.style.overflow="hidden";
-  $("#back").onclick=()=>history.back();
-  $("#sstar").onclick=e=>{toggleFav(g.id); e.target.textContent=favs.has(g.id)?"★ Starred":"☆ Star"; render();};
-}
-function closeSheet(){ $("#sheet").classList.remove("open"); document.body.style.overflow=""; }
-function route(){ const id=location.hash.slice(1); id?openGame(id):closeSheet(); }
+const filtered=()=>GAMES.filter(matches);
 
-$("#list").addEventListener("click",e=>{
-  const st=e.target.closest("[data-star]");
-  if(st){ e.stopPropagation(); toggleFav(st.dataset.star); render(); return; }
-  const card=e.target.closest(".g"); if(card) location.hash=card.dataset.id;
+function renderControls(){
+  $("#who").innerHTML=WHO.map(([v,l,s,c])=>`<button type="button" data-who="${v}" class="${st.who===v?"on":""}"><span class="ic">${c.map(x=>pc(x)).join("")}</span><span><strong>${l}</strong><small>${s}</small></span></button>`).join("");
+  $("#time").innerHTML=[["","Any"],["q","Quick"],["m","Half hour"],["l","Evening"]].map(([v,l])=>`<button type="button" data-time="${v}" class="${(st.time||"")===v?"on":""}">${l}</button>`).join("");
+  $("#kinds").innerHTML=`<button type="button" class="chip ${st.starred?"on":""}" data-star-f="1">★ Starred</button>`+Object.entries(KINDS).map(([v,l])=>`<button type="button" class="chip ${st.kind===v?"on":""}" data-kind="${v}">${l}</button>`).join("");
+}
+function renderList(){
+  const r=filtered();
+  $("#count").textContent=`${r.length} game${r.length===1?"":"s"}`;
+  $("#clear").style.visibility=(st.who||st.time||st.kind||st.starred||st.q)?"visible":"hidden";
+  if(!r.length){$("#list").innerHTML=`<div class="empty">No games match. Try removing a filter.</div>`;return;}
+  $("#list").innerHTML=r.map((g,i)=>{const s=(xg(g).sig||["AS"]).slice(0,3);
+    return `<div class="g" data-id="${g.id}" style="animation-delay:${Math.min(i,8)*35}ms">
+     <div class="sig">${fan(s,14,3).replace(/animation-delay:[^;"]+;?/g,"")}</div>
+     <div style="flex:1;min-width:0"><h3>${esc(g.n)}</h3><p class="why">${esc(g.why)}</p>
+     <div class="meta"><span class="tag">${ptext(g)}</span><span class="tag">${TIME[g.t]}</span>${g.need?`<span class="tag need">${esc(g.need)}</span>`:""}</div></div>
+     <button class="star ${favs.has(g.id)?"on":""}" data-fav="${g.id}" aria-label="Star">${favs.has(g.id)?"★":"☆"}</button></div>`;}).join("");
+}
+function render(){renderControls();renderList();}
+
+/* ---------- game page ---------- */
+function stepsOf(g){
+  const x=xg(g), s=[["Setup",g.setup]];
+  if(x.first) s.push(["Who goes first",x.first]);
+  g.play.concat(x.more||[]).forEach((p,i,a)=>s.push([`How to play · ${i+1} of ${a.length}`,p]));
+  s.push(["Winning",g.win]);
+  if(x.eg) s.push(["Example",x.eg]);
+  if(g.tip) s.push(["Tip",g.tip]);
+  return s;
+}
+function openGame(g){
+  const x=xg(g), v=$("#game");
+  v.innerHTML=`<div class="gTop"><div class="wrap">
+    <div class="bar"><button class="pill" type="button" data-back>‹ Games</button><button class="pill" type="button" data-fav="${g.id}">${favs.has(g.id)?"★ Starred":"☆ Star"}</button></div>
+    <div class="bigFan">${fan(x.sig||["AS"],12,4)}</div>
+    <h2>${esc(g.n)}</h2><p class="sub">${esc(g.why)}</p>
+    <div class="meta"><span class="tag">${ptext(g)}</span><span class="tag">${TIME[g.t]}</span><span class="tag">${g.need?"Needs: "+esc(g.need):"One standard deck"}</span></div>
+    <div class="actions"><button type="button" class="btnGold" data-go="teach">▶ Teach me</button>${x.score?`<button type="button" class="btnGhost" data-go="score">✎ Scorepad</button>`:""}</div>
+  </div></div>
+  <div class="gBody"><div class="wrap">
+    <div class="sec"><h4>Setup</h4>${x.dg&&DG[x.dg]?`<div class="dg">${DG[x.dg]()}</div>`:""}<p>${esc(g.setup)}</p>
+      ${x.first?`<div class="first"><span>👉</span><span><b>Who goes first:</b> ${esc(x.first)}</span></div>`:""}</div>
+    <div class="sec"><h4>How to play</h4><ol class="steps">${g.play.concat(x.more||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
+    <div class="sec"><h4>Winning</h4><p>${esc(g.win)}</p>
+      ${x.eg?`<div class="callout eg"><b>Example</b>${esc(x.eg)}</div>`:""}
+      ${g.tip?`<div class="callout tip"><b>Tip</b>${esc(g.tip)}</div>`:""}</div>
+  </div></div>`;
+  show(v);
+}
+
+/* ---------- teach mode ---------- */
+let wake=null;
+function openTeach(g,i=0){
+  const s=stepsOf(g), v=$("#teach"); i=Math.max(0,Math.min(i,s.length-1));
+  v.innerHTML=`<div class="tHead"><button class="pill" type="button" data-back>✕ Close</button><span style="opacity:.75;font-size:14px">${esc(g.n)}</span></div>
+   <div class="prog">${s.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>
+   <div class="tCard"><div class="tLabel">${esc(s[i][0])}</div><div class="tText">${esc(s[i][1])}</div></div>
+   <div class="tNav"><button type="button" class="btnGhost" data-step="${i-1}" ${i===0?"disabled style='opacity:.35'":""}>‹ Back</button>
+   ${i<s.length-1?`<button type="button" class="btnGold" data-step="${i+1}">Next ›</button>`:`<button type="button" class="btnGold" data-back>Let's play!</button>`}</div>`;
+  v.dataset.step=i; show(v);
+  if("wakeLock" in navigator&&!wake) navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{});
+}
+
+/* ---------- scorepad ---------- */
+const spKey=id=>"cg-score-"+id;
+function spLoad(g){const sc=g&&xg(g).score; let d=JSON.parse(localStorage.getItem(spKey(g.id))||"null");
+  if(!d){const last=JSON.parse(localStorage.getItem("cg-names")||"[]"); d={names:sc.teams?["Us","Them"]:last,rounds:[],started:false};}
+  return d;}
+const spSave=(g,d)=>localStorage.setItem(spKey(g.id),JSON.stringify(d));
+function totals(g,d){
+  const sc=xg(g).score, t=d.names.map(()=>0), notes=[];
+  d.rounds.forEach(r=>r.forEach((v,i)=>{t[i]+=v; if(sc.yaniv){ if(t[i]===100){t[i]=50;notes.push(`${d.names[i]} hit exactly 100 → 50`);} else if(t[i]===200){t[i]=100;notes.push(`${d.names[i]} hit exactly 200 → 100`);} }}));
+  return {t,notes};
+}
+function status(g,d,t){
+  const sc=xg(g).score, n=d.rounds.length, hi=sc.dir==="high";
+  const best=()=>{const v=hi?Math.max(...t):Math.min(...t); return d.names.filter((_,i)=>t[i]===v).join(" & ");};
+  if(!n) return {txt:"Add each round's scores as you go."};
+  if(sc.end==="target"){ if(Math.max(...t)>=sc.n) return {win:1,txt:`🏆 ${best()} reached ${sc.n} and wins!`}; return {txt:`First to ${sc.n}${sc.unit?" "+sc.unit:""}. Leading: ${best()}.`}; }
+  if(sc.end==="rounds"){ if(n>=sc.n) return {win:1,txt:`🏆 After ${sc.n} rounds, ${best()} wins!`}; return {txt:`Round ${n} of ${sc.n} done. ${hi?"Highest":"Lowest"} wins. Leading: ${best()}.`}; }
+  if(sc.end==="ends"){ if(Math.max(...t)>=sc.n) return {win:1,txt:`🏆 Someone reached ${sc.n}: ${best()} wins with the lowest score!`}; return {txt:`Game ends when anyone reaches ${sc.n}. Lowest wins. Leading: ${best()}.`}; }
+  if(sc.end==="out"){ const alive=d.names.filter((_,i)=>t[i]<=sc.n); if(alive.length<=1&&d.names.length>1) return {win:1,txt:`🏆 ${alive[0]||"Nobody"} is the last player standing!`}; const out=d.names.filter((_,i)=>t[i]>sc.n); return {txt:`Over ${sc.n} and you're out.${out.length?" Out: "+out.join(", ")+".":""} Leading: ${best()}.`}; }
+  return {txt:`${hi?"Highest":"Lowest"} total is winning: ${best()}.`};
+}
+function openScore(g){
+  const sc=xg(g).score, d=spLoad(g), v=$("#score");
+  let html=`<div class="spTop"><div class="wrap"><div class="bar"><button class="pill" type="button" data-back>‹ ${esc(g.n)}</button></div>
+    <h2>Scorepad</h2><p>${sc.dir==="high"?"Highest":"Lowest"} score wins${sc.teams?" · enter team names":""}</p></div></div><div class="wrap">`;
+  if(!d.started){
+    html+=`<div class="names">${d.names.map((n,i)=>`<span>${esc(n)}<button type="button" data-rm="${i}" aria-label="Remove">×</button></span>`).join("")||`<span style="background:none;padding-left:0;font-weight:400;color:var(--muted)">Add ${sc.teams?"teams":"players"} below</span>`}</div>
+      <div class="addRow"><input id="nm" placeholder="${sc.teams?"Team name":"Player name"}" maxlength="14" enterkeyhint="done"><button type="button" class="btn alt" data-add>Add</button></div>
+      <div class="spBtns"><button type="button" class="btn" data-start ${d.names.length<1?"disabled style='opacity:.4'":""}>Start scoring</button></div>`;
+  } else {
+    const {t,notes}=totals(g,d), s=status(g,d,t), hi=sc.dir==="high", bestV=d.rounds.length?(hi?Math.max(...t):Math.min(...t)):null;
+    html+=`<div class="status ${s.win?"win":""}">${esc(s.txt)}</div>
+     <div class="tblWrap"><table><thead><tr><th>#</th>${d.names.map(n=>`<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>
+     ${d.rounds.map((r,k)=>`<tr><td>${k+1}</td>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}
+     <tr class="entry"><td>+</td>${d.names.map((_,i)=>`<td><input inputmode="numeric" pattern="[0-9]*" data-in="${i}" placeholder="0">${sc.neg?`<button type="button" class="pm" data-neg="${i}">± minus</button>`:""}</td>`).join("")}</tr>
+     <tr class="tot"><td>Σ</td>${t.map(x=>`<td class="${x===bestV?"lead":""} ${sc.end==="out"&&x>sc.n?"out":""}">${x}</td>`).join("")}</tr>
+     </tbody></table></div>
+     <div class="spBtns"><button type="button" class="btn" data-round>Add round</button><button type="button" class="btn alt" data-undo ${d.rounds.length?"":"disabled style='opacity:.4'"}>Undo last</button><button type="button" class="btn alt" data-new>New game</button></div>
+     ${notes.length?`<div class="note">${notes.map(esc).join("<br>")}</div>`:""}
+     <p class="note">Scores are saved on this phone, even offline.</p>`;
+  }
+  v.innerHTML=html+`</div>`; show(v);
+}
+
+/* ---------- navigation via hash: #id, #id/teach, #id/score ---------- */
+function show(v){document.querySelectorAll(".view").forEach(x=>{if(x!==v)x.classList.remove("open");}); if(!v.classList.contains("open")){v.classList.add("open");v.scrollTop=0;} document.body.style.overflow="hidden";}
+function hideAll(){document.querySelectorAll(".view").forEach(x=>x.classList.remove("open")); document.body.style.overflow=""; if(wake){wake.release().catch(()=>{});wake=null;}}
+function route(){
+  const [id,mode]=location.hash.slice(1).split("/"); const g=GAMES.find(x=>x.id===id);
+  if(!g) return hideAll();
+  if(mode!=="teach"&&wake){wake.release().catch(()=>{});wake=null;}
+  if(mode==="teach") openTeach(g,0); else if(mode==="score"&&xg(g).score) openScore(g); else openGame(g);
+}
+const cur=()=>GAMES.find(x=>x.id===location.hash.slice(1).split("/")[0]);
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-id]"); if(!t) return;
+  const g=cur(), D=t.dataset;
+  if(D.fav){e.stopPropagation(); favs.has(D.fav)?favs.delete(D.fav):favs.add(D.fav); localStorage.setItem("cg-favs",JSON.stringify([...favs]));
+    if(t.classList.contains("pill")) t.textContent=favs.has(D.fav)?"★ Starred":"☆ Star"; renderList(); return;}
+  if(D.id){location.hash=D.id;return;}
+  if("back" in D){history.back();return;}
+  if(D.go){location.hash=g.id+"/"+D.go;return;}
+  if(D.step!==undefined){openTeach(g,+D.step);return;}
+  if(D.who!==undefined){st.who=st.who===D.who?null:D.who;render();return;}
+  if(D.time!==undefined){st.time=D.time||null;render();return;}
+  if(D.kind){st.kind=st.kind===D.kind?null:D.kind;render();return;}
+  if(D.starF){st.starred=!st.starred;render();return;}
+  // scorepad
+  if(g&&xg(g).score){
+    const d=spLoad(g);
+    if("add" in D){const v=$("#nm").value.trim(); if(v){d.names.push(v);spSave(g,d);openScore(g);$("#nm").focus();} return;}
+    if(D.rm!==undefined){d.names.splice(+D.rm,1);spSave(g,d);openScore(g);return;}
+    if("start" in D){if(!d.names.length)return; d.started=true; if(!xg(g).score.teams) localStorage.setItem("cg-names",JSON.stringify(d.names)); spSave(g,d);openScore(g);return;}
+    if(D.neg!==undefined){const i=document.querySelector(`[data-in="${D.neg}"]`); const v=i.value.trim(); i.value=v.startsWith("-")?v.slice(1):"-"+v; i.focus(); return;}
+    if("round" in D){const r=d.names.map((_,i)=>parseInt(document.querySelector(`[data-in="${i}"]`).value,10)||0); d.rounds.push(r);spSave(g,d);openScore(g);return;}
+    if("undo" in D){d.rounds.pop();spSave(g,d);openScore(g);return;}
+    if("new" in D){if(confirm("Start a new game? This clears the scores.")){d.rounds=[];d.started=false;spSave(g,d);openScore(g);}return;}
+  }
 });
-document.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>{
-  const v=b.dataset.quick; state.quick=state.quick===v?null:v; state.players=null; render();
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.id==="nm"){document.querySelector("[data-add]").click();}
+  const tv=$("#teach"); if(tv.classList.contains("open")){const g=cur(),i=+tv.dataset.step; if(e.key==="ArrowRight")openTeach(g,i+1); if(e.key==="ArrowLeft")openTeach(g,i-1);}
 });
-$("#q").addEventListener("input",e=>{state.q=e.target.value.trim();render();});
-$("#clear").onclick=()=>{Object.assign(state,{players:null,time:null,kind:null,starred:false,q:"",quick:null});$("#q").value="";render();};
+let sx=null;
+$("#teach").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});
+$("#teach").addEventListener("touchend",e=>{if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; sx=null; const g=cur(),i=+$("#teach").dataset.step;
+  if(Math.abs(dx)>50) openTeach(g,i+(dx<0?1:-1));},{passive:true});
+$("#search").addEventListener("input",e=>{st.q=e.target.value.trim();renderList();});
+$("#moreBtn").onclick=()=>$("#more").classList.toggle("open");
+$("#clear").onclick=()=>{Object.assign(st,{who:null,time:null,kind:null,starred:false,q:""});$("#search").value="";render();};
 $("#rand").onclick=()=>{const r=filtered(); if(r.length) location.hash=r[Math.floor(Math.random()*r.length)].id;};
 window.addEventListener("hashchange",route);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("#teach").classList.contains("open")&&!wake&&"wakeLock" in navigator) navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{});});
 
+$("#heroFan").innerHTML=fan(["10S","JH","QC","KD","AS"],13,5);
 render(); route();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
 </script>
 </body>
 </html>
