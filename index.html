@@ -82,7 +82,7 @@ main{padding:12px 14px calc(env(safe-area-inset-bottom) + 40px);max-width:720px;
 <body>
 <header>
   <h1>Card Games <span>♠♥♣♦</span></h1>
-  <p>39 games, mostly needing just one deck. Works offline.</p>
+  <p>40 games, mostly needing just one deck. Works offline.</p>
   <div class="search">
     <input id="q" type="search" placeholder="Search games…" autocomplete="off">
     <button id="rand" type="button">🎲 Surprise me</button>
@@ -290,6 +290,18 @@ const GAMES = [
  "When the stock and your hand are gone, play your face-up cards, then your face-down cards blind. If a blind card can't go, pick up the pile."],
  win:"Everyone tries to get out. The last player still holding cards loses, and deals next time.",
  tip:"Put your best cards (2s, 10s, Aces) face up at the start. They're your safety net later."},
+
+{id:"yaniv",n:"Yaniv",aka:"Yanif, Assaf",p:[2,5],t:"m",k:["family","party","classic"],need:"2 Jokers, pen & paper",
+ why:"The backpacker classic from Israel: quick rounds, simple maths, and a big gamble every time someone calls.",
+ setup:"Use a standard deck plus 2 Jokers (with 4 or more players, many shuffle two decks together). Deal 5 cards each. Turn up the top card of the stock to start the discard pile. Pick someone at random to start.",
+ play:["You're trying to get the lowest hand. Ace = 1, 2-10 = face value, J/Q/K = 10, Joker = 0.",
+ "On your turn, FIRST throw away one of these: a single card, a set of 2+ cards of the same rank, or a run of 3+ in a row in one suit (Ace is low only; a Joker can fill a gap in a run).",
+ "THEN pick up exactly one card: the top of the stock, or one card from what the previous player just threw. If they threw a run or a set, you may only take the first or last card of it.",
+ "Lay runs out in order so the end cards are visible, e.g. after 4-5-Joker-7 you could take the 4 or the 7.",
+ "If the stock runs out, shuffle the discards (except the last throw) to make a new stock.",
+ "CALLING: at the start of your turn, if your hand totals 5 or less, you may say 'Yaniv!' instead of playing. Everyone shows their hand."],
+ win:"If you had the lowest hand, you score 0 and everyone else scores their hand total. But if anyone has the same or lower, that's 'ASSAF!': you score 30 plus your hand, and everyone else still scores their hand. Scores add up across rounds. Over 200 and you're out; the last player left wins. Land on exactly 100 and you drop to 50; exactly 200 drops to 100. The lowest hand starts the next round.",
+ tip:"The call limit varies a lot. Many travellers allow 7 points. Agree it, and the Assaf penalty, before you start. Holding a Joker and calling early is the classic trap: someone else may be holding one too."},
 
 {id:"frustration",n:"Frustration (Contract Rummy)",aka:"Contract Rummy, May I",p:[3,5],t:"l",k:["family","classic"],need:"Two decks + Jokers, pen & paper",
  why:"Rummy with a different target every round. It gets harder each time, and the name tells you why.",
