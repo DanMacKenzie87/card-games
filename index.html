@@ -82,7 +82,7 @@ main{padding:12px 14px calc(env(safe-area-inset-bottom) + 40px);max-width:720px;
 <body>
 <header>
   <h1>Card Games <span>♠♥♣♦</span></h1>
-  <p>38 games, mostly needing just one deck. Works offline.</p>
+  <p>39 games, mostly needing just one deck. Works offline.</p>
   <div class="search">
     <input id="q" type="search" placeholder="Search games…" autocomplete="off">
     <button id="rand" type="button">🎲 Surprise me</button>
@@ -281,7 +281,7 @@ const GAMES = [
  win:"First to get rid of all their cards wins the hand and scores the value of everyone else's leftover cards (pictures 10, Ace 1, others face value). Play to an agreed total, e.g. 100.",
  tip:"Don't sit on melds for too long. If someone goes out, they count against you."},
 
-{id:"palace",n:"Palace (aka Shithead)",p:[2,5],t:"m",k:["family","party"],
+{id:"palace",n:"Shithead (aka Palace)",aka:"Shit Head, Palace, Karma, Idiot",p:[2,5],t:"m",k:["family","party"],
  why:"The backpacker's card game, played in hostels worldwide. Easy, tactical, and someone always ends up 'it'.",
  setup:"Deal each player 3 cards face down in a row, then 3 face up on top of those, then 3 into their hand. Before starting you may swap hand cards with your face-up cards. The rest is the stock.",
  play:["Take turns playing a card (or several of the same rank) equal to or higher than the top of the pile. If you can't, pick up the whole pile.",
@@ -290,6 +290,20 @@ const GAMES = [
  "When the stock and your hand are gone, play your face-up cards, then your face-down cards blind. If a blind card can't go, pick up the pile."],
  win:"Everyone tries to get out. The last player still holding cards loses, and deals next time.",
  tip:"Put your best cards (2s, 10s, Aces) face up at the start. They're your safety net later."},
+
+{id:"frustration",n:"Frustration (Contract Rummy)",aka:"Contract Rummy, May I",p:[3,5],t:"l",k:["family","classic"],need:"Two decks + Jokers, pen & paper",
+ why:"Rummy with a different target every round. It gets harder each time, and the name tells you why.",
+ setup:"Shuffle two decks together, plus one Joker fewer than the number of players (4 players = 3 Jokers). Jokers are wild. Deal 10 cards each in rounds 1-3 and 12 cards each in rounds 4-7. Turn up one card to start the discard pile; the rest is the stock. The player left of the dealer goes first, and the deal passes left each round.",
+ play:["There are 7 rounds, each with a 'contract' you must collect before you can lay anything down. A set = 3 cards of the same rank. A run = 4+ cards in a row in one suit.",
+ "Round 1: two sets. Round 2: one set + one run. Round 3: two runs. Round 4: three sets. Round 5: two sets + one run. Round 6: one set + two runs. Round 7: three runs.",
+ "If you need two runs in the same suit, they must be separate. They can't join up into one long run.",
+ "On your turn, draw from the stock or take the top discard, then discard one card.",
+ "'May I?': if the player whose turn it is doesn't want the top discard, anyone else may ask for it, but they must also take the top stock card as a penalty. You can't do this twice in a row.",
+ "Lay your whole contract down at once, on your turn. On later turns you may add cards to any sets and runs on the table.",
+ "The round ends when someone gets rid of their last card.",
+ "Round 7 is special: you must lay down every card in your hand at once (runs can be longer than 4), and there's no final discard."],
+ win:"Everyone else scores penalty points for cards left in hand: 2-9 = face value, 10/J/Q/K = 10, Ace = 15, Joker = 15. After all 7 rounds, the lowest total wins.",
+ tip:"For 6 or more players, add a third deck (a house rule). Many families play their own contracts, so agree them before you deal."},
 
 {id:"go-fish",n:"Go Fish",p:[2,6],t:"q",k:["kids","family"],
  why:"The perfect first game for young children, and it sneaks in a bit of memory practice.",
@@ -532,7 +546,7 @@ function matches(g){
   if(state.time && g.t!==state.time) return false;
   if(state.kind && !g.k.includes(state.kind)) return false;
   if(state.starred && !favs.has(g.id)) return false;
-  if(state.q){ const q=state.q.toLowerCase(); if(!(g.n+" "+g.why).toLowerCase().includes(q)) return false; }
+  if(state.q){ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,""); if(!norm(g.n+" "+(g.aka||"")+" "+g.why).includes(norm(state.q))) return false; }
   return true;
 }
 function filtered(){ return GAMES.filter(matches); }
