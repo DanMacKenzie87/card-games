@@ -95,6 +95,24 @@ h1{font:700 34px/1.1 var(--serif);margin:0;letter-spacing:.3px}
 .tag.need{background:rgba(192,57,43,.1);color:var(--red)}
 .star{margin-left:auto;flex:none;align-self:flex-start;border:0;background:none;font-size:22px;color:#6B746E;padding:0 2px;line-height:1;opacity:.55}
 .star.on{color:var(--goldD);opacity:1}
+
+/* install helper */
+.inst{background:#FBF8F1;color:#1C211E;border-radius:18px;padding:14px;margin:18px 0 0;box-shadow:0 8px 24px rgba(0,0,0,.28);border:2px solid var(--gold)}
+.instHead{display:flex;gap:12px;align-items:center}
+.instHead img{width:46px;height:46px;border-radius:11px;flex:none}
+.instHead b{display:block;font-size:16px;line-height:1.25}
+.instHead small{display:block;color:#6B746E;font-size:13px;line-height:1.35;margin-top:2px}
+.instHead button{margin-left:auto;align-self:flex-start;border:0;background:none;color:#6B746E;font-size:20px;padding:0 2px;line-height:1}
+.instSteps{list-style:none;margin:12px 0 0;padding:0;counter-reset:i}
+.instSteps li{counter-increment:i;position:relative;padding:8px 0 8px 40px;font-size:15px;line-height:1.4;border-top:1px solid #E6E0D2}
+.instSteps li::before{content:counter(i);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:#17513A;color:#fff;font:700 14px/28px var(--sans);text-align:center}
+.ico{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;background:#E8EEF8;color:#0A64D8;border-radius:7px;padding:3px 5px;margin:0 2px}
+.instBtn{display:block;width:100%;border:0;border-radius:14px;padding:14px;margin-top:12px;font-weight:800;font-size:17px;background:#17513A;color:#fff}
+.instBtn.gold{background:var(--gold);color:#1c1c1c}
+.instNote{font-size:13px;color:#6B746E;margin:10px 0 0}
+.ready{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:#CFE3D7;background:rgba(0,0,0,.2);border-radius:999px;padding:5px 12px}
+.ready b{color:#9BE3B8}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:#FBF8F1;color:#1C211E;border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:50;font-weight:600;max-width:90vw;text-align:center}
 @media (prefers-reduced-motion: reduce){*,*::before{animation:none!important;transition:none!important}}
 .empty{text-align:center;color:#CFE3D7;padding:30px 10px}
 .foot{color:#BCD3C5;font-size:13px;line-height:1.55;padding:10px 4px calc(env(safe-area-inset-bottom) + 40px)}
@@ -207,7 +225,12 @@ td.out{text-decoration:line-through;opacity:.5}
     <div class="heroFan" id="heroFan"></div>
     <h1>Card Games</h1>
     <p>Rules for 40 games, offline, in your pocket.</p>
+    <div class="ready" id="ready" hidden></div>
   </header>
+  <div class="inst" id="inst" hidden>
+    <div class="instHead"><img src="apple-touch-icon.png" alt=""><div><b>Put Card Games on your home screen</b><small>Takes a minute. Then it opens like an app and works with no signal.</small></div><button type="button" id="instX" aria-label="Not now">✕</button></div>
+    <div id="instBody"></div>
+  </div>
 
   <div class="q">Who's playing?</div>
   <div class="who" id="who"></div>
@@ -966,6 +989,58 @@ $("#rand").onclick=()=>{const r=filtered(); if(r.length) location.hash=r[Math.fl
 window.addEventListener("hashchange",route);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("#teach").classList.contains("open")&&!wake&&"wakeLock" in navigator) navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{});});
 
+
+/* ---------- install helper ---------- */
+(function(){
+  const SHARE='<span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5v10h14V11h-1"/></svg></span>';
+  const PLUS='<span class="ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>';
+  const DOTS='<span class="ico" style="color:#333;background:#eee">⋮</span>';
+  const ua=navigator.userAgent;
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const android=/Android/.test(ua);
+  const iosOtherBrowser=ios&&/CriOS|FxiOS|EdgiOS/.test(ua);
+  const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\/|Snapchat|LinkedInApp|; wv\)/.test(ua)||(ios&&!/Safari/.test(ua));
+  const url=location.origin+location.pathname;
+  const box=$("#inst"), body=$("#instBody");
+  const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);};
+  const copyBtn=`<button type="button" class="instBtn gold" id="copyLink">Copy the link</button>`;
+  function wireCopy(){const b=$("#copyLink"); if(b) b.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast("Link copied. Now paste it into "+(ios?"Safari":"Chrome")+"."),()=>prompt("Copy this link:",url));};}
+
+  // Offline-ready badge
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+    navigator.serviceWorker.ready.then(()=>{const r=$("#ready"); r.innerHTML="<b>✓</b> Saved on this device: works offline"; r.hidden=false;});
+  }
+  if(standalone){
+    if(!localStorage.getItem("cg-welcomed")){localStorage.setItem("cg-welcomed","1"); setTimeout(()=>toast("You're all set. Card Games now works offline."),600);}
+    return;
+  }
+  if(localStorage.getItem("cg-inst-hide")) return;
+  $("#instX").onclick=()=>{box.hidden=true;localStorage.setItem("cg-inst-hide","1");};
+
+  let deferred=null;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;
+    body.innerHTML=`<button type="button" class="instBtn" id="doInstall">Install Card Games</button><p class="instNote">One tap. It'll appear with your other apps.</p>`;
+    box.hidden=false;
+    $("#doInstall").onclick=async()=>{deferred.prompt(); const c=await deferred.userChoice; deferred=null; if(c.outcome==="accepted"){box.hidden=true;toast("Installed! Look for Card Games on your home screen.");}};
+  });
+  window.addEventListener("appinstalled",()=>{box.hidden=true;});
+
+  if(ios&&inApp){
+    body.innerHTML=`<ol class="instSteps"><li>This page is open inside another app. Open it in <b>Safari</b> first: tap <b>⋯</b> or the compass 🧭 and choose <b>Open in Safari</b>.</li><li>Not there? Copy the link below, open <b>Safari</b> and paste it into the address bar.</li></ol>${copyBtn}`;
+  } else if(ios){
+    body.innerHTML=`<ol class="instSteps">
+      <li>Tap the <b>Share</b> button ${SHARE} ${iosOtherBrowser?"(top right or in the ⋯ menu)":"at the bottom of the screen (on iPad, top right)"}.</li>
+      <li>Scroll down the list and tap <b>Add to Home Screen</b> ${PLUS}.</li>
+      <li>Tap <b>Add</b> in the top corner. Done!</li></ol>
+      <p class="instNote">Can't see "Add to Home Screen"? You may be inside another app's browser. Tap the compass 🧭 to open in Safari, or copy the link into Safari.</p>${copyBtn}`;
+  } else if(android&&inApp){
+    body.innerHTML=`<ol class="instSteps"><li>This page is open inside another app. Tap ${DOTS} and choose <b>Open in Chrome</b> (or "Open in browser").</li><li>Then come back to this box. There'll be a one-tap Install button.</li></ol>${copyBtn}`;
+  } else if(android){
+    body.innerHTML=`<ol class="instSteps"><li>Tap the menu ${DOTS} at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b> or <b>Add</b>. Done!</li></ol>`;
+  } else { return; } // computer: no banner
+  box.hidden=false; wireCopy();
+})();
 $("#heroFan").innerHTML=fan(["10S","JH","QC","KD","AS"],13,5);
 render(); route();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
