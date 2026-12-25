@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Card Games</title>
+<title>Kate's Card Games</title>
 <meta name="theme-color" content="#0E3626">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Card Games">
+<meta name="apple-mobile-web-app-title" content="Kate's Cards">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -197,6 +197,11 @@ input{-webkit-user-select:text;user-select:text}
 .callout.tip{background:#FFF6DF;color:#4A3A12;border-left:4px solid var(--gold)}
 .callout.eg{background:#EEF5F1;color:#173A2B;border-left:4px solid var(--felt)}
 @media (prefers-color-scheme: dark){ .callout.tip{background:#2A2414;color:#F0DFAF} .callout.eg{background:#16261F;color:#CDE6D8} }
+.notes{width:100%;min-height:92px;border:1.5px dashed var(--gold);border-radius:14px;padding:12px 14px;font:16px/1.45 var(--sans);background:#FFFBF0;color:#3A2E10;resize:vertical;-webkit-user-select:text;user-select:text}
+.notes::placeholder{color:#9A8A5A}
+@media (prefers-color-scheme: dark){ .notes{background:#221D10;color:#F0DFAF} .notes::placeholder{color:#8A7A4A} }
+.notesSaved{font-size:12px;color:var(--muted);margin-top:6px;min-height:14px}
+.tag.ours{background:#FFF1C9;color:#6A5214}
 .callout b{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
 
 /* diagrams */
@@ -264,17 +269,17 @@ td.out{text-decoration:line-through;opacity:.5}
 </style>
 </head>
 <body>
-<div class="topbar" id="topbar"><span id="topTitle">Card Games</span></div>
+<div class="topbar" id="topbar"><span id="topTitle">Kate's Card Games</span></div>
 
 <main class="tab wrap" id="tab-games">
   <header class="hero">
     <div class="heroFan" id="heroFan"></div>
-    <h1>Card Games</h1>
+    <h1>Kate's Card Games</h1>
     <p>Rules for 40 games, offline, in your pocket.</p>
     <div class="ready" id="ready" hidden></div>
   </header>
   <div class="inst" id="inst" hidden>
-    <div class="instHead"><img src="apple-touch-icon.png" alt=""><div><b>Put Card Games on your home screen</b><small>Takes a minute. Then it opens like an app and works with no signal.</small></div><button type="button" id="instX" aria-label="Not now">✕</button></div>
+    <div class="instHead"><img src="apple-touch-icon.png" alt=""><div><b>Put Kate's Cards on your home screen</b><small>Takes a minute. Then it opens like an app and works with no signal.</small></div><button type="button" id="instX" aria-label="Not now">✕</button></div>
     <div id="instBody"></div>
   </div>
 
@@ -340,473 +345,91 @@ td.out{text-decoration:line-through;opacity:.5}
 
 <script>
 const GAMES = [
-/* ---------------- TWO PLAYERS ---------------- */
-{id:"gin-rummy",n:"Gin Rummy",p:[2,2],t:"l",k:["strategy","classic"],need:"Pen & paper",
- why:"The classic two-player game. Quick to learn, with plenty of skill.",
- setup:"Deal 10 cards each. Turn the next card face up to start the discard pile. The rest is the stock.",
- play:["On your turn, take either the top card of the stock or the top discard, then throw one card onto the discard pile.",
- "You're trying to make melds: sets (3 or 4 of the same rank) and runs (3+ in a row in one suit; Ace is low).",
- "Cards not in a meld are 'deadwood': Ace = 1, number cards = face value, J/Q/K = 10.",
- "When your deadwood totals 10 or less, you may 'knock': discard face down and lay out your hand.",
- "Your opponent lays out theirs and may add their loose cards onto your melds (not allowed if you went Gin)."],
- win:"The knocker scores the difference in deadwood. Gin (zero deadwood) scores 25 plus the opponent's deadwood. If the opponent's deadwood is equal or lower, they 'undercut' and score the difference plus 25. First to 100 wins.",
- tip:"Watch what your opponent picks up from the discard pile. It tells you exactly what they're collecting."},
-
-{id:"cribbage",n:"Cribbage",p:[2,2],t:"m",k:["strategy","classic"],need:"Pen & paper (or a crib board)",
- why:"A pub favourite: clever, sociable and very satisfying once it clicks.",
- setup:"Deal 6 cards each. Each player puts 2 face down into the 'crib', a bonus hand that belongs to the dealer. Cut the deck and turn up the top card (the 'starter'). If it's a Jack, the dealer scores 2.",
- play:["THE PLAY: Take turns laying one card face up in front of you, calling the running total (J/Q/K = 10, A = 1). Never go past 31.",
- "Score as you go: making 15 = 2, making 31 = 2, a pair with the last card = 2, three of a kind = 6, four = 12, a run of 3+ (in any order) = 1 per card.",
- "If you can't play without passing 31, say 'Go'. Your opponent keeps playing, and whoever plays the last card scores 1. Then the count restarts at 0.",
- "THE SHOW: Non-dealer counts their 4 cards plus the starter first, then the dealer, then the dealer counts the crib.",
- "Count: each combination making 15 = 2, each pair = 2, runs = 1 per card, 4-card flush in hand = 4 (5 if the starter matches too; the crib only counts a 5-card flush), Jack of the starter's suit = 1."],
- win:"First to 121 points.",
- tip:"Keep score in pencil in tens. Fives are gold (so many 10-cards make 15), so don't hand them to your opponent's crib."},
-
-{id:"speed",n:"Speed",p:[2,2],t:"q",k:["fast","family"],
- why:"Frantic, noisy, five minutes long. No turns: you both play at once.",
- setup:"Each player gets 20 cards face down: pick up 5 as your hand, the other 15 are your stock. Put two side piles of 5 face down between you, and two single cards face down in the middle.",
- play:["Both flip a middle card at the same moment. Go!",
- "Play from your hand onto either middle pile if your card is one higher or one lower (suits don't matter; Ace goes on King or 2).",
- "Refill your hand to 5 from your stock whenever you like. Never hold more than 5.",
- "When neither of you can go, both flip a card from the side piles onto the middle piles at the same moment and carry on."],
- win:"First to get rid of every card wins.",
- tip:"Keep your eyes on both piles and play fast. Hesitating loses."},
-
-{id:"german-whist",n:"German Whist",p:[2,2],t:"m",k:["strategy"],
- why:"The best two-player trick-taking game: the first half decides the cards you fight with in the second.",
- setup:"Deal 13 each. Put the rest face down as the stock and turn its top card up. That card's suit is trumps.",
- play:["Non-dealer leads. Follow suit if you can, otherwise play anything. The highest trump wins the trick, or the highest card of the suit led.",
- "First half: the trick winner takes the face-up stock card; the loser takes the next card face down (don't show it). Turn up a new stock card. These tricks don't count.",
- "So you're playing to win the cards you want, not the trick itself.",
- "Second half: once the stock is gone, play out your 13 cards. These tricks count."],
- win:"Whoever wins more of the last 13 tricks wins the hand. Play first to 5 hands, or keep a running total.",
- tip:"In the first half, try to remember what your opponent picked up. You'll know the whole deck by the end."},
-
-{id:"gops",n:"GOPS (Game of Pure Strategy)",p:[2,3],t:"q",k:["strategy"],
- why:"No luck at all: a short battle of bluffing and guessing what the other person will do.",
- setup:"Take out one suit (e.g. Diamonds), shuffle it and put it face down as the 'prize' pile. Each player takes a full suit of their own as their hand. Put the rest of the deck away.",
- play:["Turn up the top prize card.",
- "Both players secretly choose a card from their hand and reveal them together.",
- "The higher card wins the prize card (A = 1 point, numbers = face value, J = 11, Q = 12, K = 13). If it's a tie, nobody gets it. Some players carry it over to the next round.",
- "The bid cards are discarded, and you can't use them again."],
- win:"After all 13 prizes, highest total of prize cards wins.",
- tip:"Don't waste your King on a low prize. Sometimes throwing your 2 at a prize you know you'll lose is the smartest move."},
-
-{id:"casino",n:"Casino",p:[2,4],t:"m",k:["strategy","classic"],need:"Pen & paper",
- why:"A capturing game with real arithmetic and planning. An old favourite with grandparents.",
- setup:"Deal 4 cards each and 4 face up to the table. When everyone's hand is empty, deal 4 more each (none to the table) until the deck runs out.",
- play:["On your turn play one card to do one of these:",
- "CAPTURE: take table cards of the same rank, or several cards adding up to your card (A = 1, 2-10 face value; J, Q and K only capture their own rank).",
- "BUILD: put your card on a table card to make a total you can capture next turn, and announce it, e.g. 'building 9'. Others can capture your build.",
- "TRAIL: if you can't or don't want to do either, just lay a card face up on the table.",
- "At the very end, whoever made the last capture takes any cards left on the table."],
- win:"Score: most cards 3, most spades 1, 10♦ ('Big Casino') 2, 2♠ ('Little Casino') 1, each Ace 1, each time you cleared the table 1. First to 21.",
- tip:"Guard the 10♦ and 2♠: those 3 points often decide the game."},
-
-{id:"spite-malice",n:"Spite and Malice",p:[2,2],t:"l",k:["strategy"],need:"Two decks",
- why:"A long-running rivalry game: competitive patience with a nasty streak.",
- setup:"Shuffle two decks together. Each player gets a 20-card 'pay-off' pile, top card face up. Deal 5 to each hand; the rest is the shared stock.",
- play:["In the middle, up to four building piles each start with an Ace and go up to Queen, ignoring suit. Kings are wild.",
- "Each player also has up to four personal discard piles in front of them.",
- "On your turn, draw up to 5, then play cards from your hand, the top of your pay-off pile, or the top of your discard piles onto the middle piles.",
- "If you use all 5 hand cards, draw 5 more and keep going.",
- "End your turn by putting one hand card onto one of your discard piles. A finished middle pile (reaching Queen) is shuffled back into the stock."],
- win:"First to get rid of their whole pay-off pile wins.",
- tip:"Block your opponent: never set up the card they need next for their pay-off pile."},
-
-{id:"beggar",n:"Beggar My Neighbour",p:[2,4],t:"m",k:["kids","family"],
- why:"No decisions, just suspense. Perfect for young children or when you're very tired.",
- setup:"Deal out all the cards face down. Nobody looks at their pile.",
- play:["Take turns turning your top card onto a central pile.",
- "When someone turns up a Jack, Queen, King or Ace, the next player must 'pay': 1 card for a Jack, 2 for a Queen, 3 for a King, 4 for an Ace.",
- "If a court card or Ace turns up while paying, payment stops and the next player has to pay for that card instead.",
- "If they pay in full without one, the player who demanded payment takes the whole pile."],
- win:"Whoever ends up with all the cards.",
- tip:"Can go on for ages. Set a timer and whoever has the most cards when it goes off wins."},
-
-/* ---------------- FLEXIBLE: 2 TO MANY ---------------- */
-{id:"kings-corner",n:"Kings in the Corner",p:[2,4],t:"m",k:["family","kids"],
- why:"Patience for a group. Easy enough for children, with a little strategy for adults.",
- setup:"Deal 7 cards each. Put the deck in the middle and lay 4 cards face up around it, one on each side, in a cross.",
- play:["On your turn, draw one card from the deck, then play as many cards as you like.",
- "Build down in alternating colours on any pile (e.g. a black 6 on a red 7).",
- "Kings go in the corners (the diagonal spaces) and start new piles.",
- "You may move a whole pile onto another if it fits, then fill the empty space with any card."],
- win:"First to empty their hand. Others score 10 per King and 1 per other card left. Lowest score after a few rounds wins.",
- tip:"Hold on to cards that would open a new pile until you need them."},
-
-{id:"golf6",n:"Golf (Six-Card)",p:[2,6],t:"m",k:["family","classic"],need:"Pen & paper",
- why:"Easy to teach, nice to chat over, and it works for any group size.",
- setup:"Deal 6 cards face down to each player in two rows of three. Each player turns up any two of their cards. Turn up a card from the stock to start the discard pile.",
- play:["On your turn, draw from the stock or take the top discard.",
- "Either swap it for one of your six cards (turn the new one face up and discard the old one), or, if it came from the stock, just discard it.",
- "You're aiming for low points. A = 1, 2 = minus 2, 3-10 face value, J and Q = 10, K = 0.",
- "Two cards of the same rank in the same column score 0.",
- "When one player has all six cards face up, everyone else gets one more turn, then all cards are revealed."],
- win:"Play 9 'holes' (rounds). Lowest total wins.",
- tip:"Grab 2s and Kings early, and try to pair up a column."},
-
-{id:"ratscrew",n:"Egyptian Ratscrew",p:[2,6],t:"q",k:["fast","family","party"],
- why:"A slapping game: loud and fast, the one the children will ask for again.",
- setup:"Deal all the cards face down. Nobody looks at their pile.",
- play:["Take turns flipping your top card onto a central pile, away from yourself so you don't see it first.",
- "SLAP the pile when you see a double (two of the same rank in a row) or a sandwich (same rank with one card between, e.g. 7-K-7). First hand on it wins the pile.",
- "Face cards: if someone plays a J, Q, K or A, the next player gets that many chances to play a face card of their own (J 1, Q 2, K 3, A 4). If they fail, the face-card player takes the pile.",
- "A wrong slap costs you a card, put face down under the pile.",
- "If you run out, you can still slap your way back in."],
- win:"Whoever ends up with all the cards.",
- tip:"Agree before you start whether long fingernails are allowed."},
-
-{id:"war",n:"War",p:[2,2],t:"m",k:["kids"],
- why:"The first card game most children learn. Pure luck and plenty of drama.",
- setup:"Deal all the cards face down. Nobody looks.",
- play:["Both players turn their top card up at once. The higher card takes both (Ace high). Put them at the bottom of your pile.",
- "If the cards tie, it's WAR: each puts 3 cards face down and 1 face up. The higher face-up card takes everything."],
- win:"Whoever takes all the cards. Or, more realistically, has more when the timer goes off.",
- tip:"With 3 or 4 children, everyone turns a card and the highest takes them all."},
-
-{id:"crazy-eights",n:"Crazy Eights",p:[2,7],t:"m",k:["family","kids","classic"],
- why:"The card game everyone sort of knows. Simple and good-natured.",
- setup:"Deal 7 cards each with 2 players, 5 each with more. Turn up one card to start the discard pile.",
- play:["On your turn, play a card that matches the top discard's suit or rank.",
- "8s are wild: play one any time and choose the next suit.",
- "If you can't play, draw from the stock until you can (or, quicker, draw one and pass)."],
- win:"First to empty their hand wins the round. For a longer game, others score penalty points: 8 = 50, picture cards = 10, Ace = 1, others face value.",
- tip:"House rules make it more fun: 2 = next player picks up 2, Jack = skip, Queen = reverse. Agree them first!"},
-
-{id:"knockout-whist",n:"Knockout Whist",p:[2,7],t:"m",k:["family","classic"],
- why:"The gentlest introduction to trick-taking games, and it gets more tense every round.",
- setup:"Deal 7 cards each. Turn up the next card: its suit is trumps.",
- play:["The player left of the dealer leads. Follow suit if you can, otherwise play anything. Highest trump wins, or the highest card of the suit led.",
- "The trick winner leads the next one.",
- "Anyone who wins no tricks in a round is knocked out.",
- "The player who won the most tricks chooses trumps for the next round, which is dealt with one card fewer (6, then 5, … down to 1)."],
- win:"The last player standing, or whoever wins the trick in the 1-card round.",
- tip:"Common kindness rule: the first person knocked out gets a 'dog's life', one more round with a single card."},
-
-{id:"rummy",n:"Rummy",p:[2,6],t:"m",k:["family","classic"],need:"Pen & paper",
- why:"Collect sets and runs. The family classic that most other card games grew out of.",
- setup:"Deal 10 each for 2 players, 7 each for 3-4, 6 each for 5-6. Turn up one card to start the discard pile.",
- play:["On your turn, draw the top card from the stock or the discard pile.",
- "Lay down any melds you have: sets (3-4 of the same rank) or runs (3+ in a row in one suit).",
- "You may also add single cards onto any meld already on the table, yours or anyone's.",
- "Finish your turn by discarding one card."],
- win:"First to get rid of all their cards wins the hand and scores the value of everyone else's leftover cards (pictures 10, Ace 1, others face value). Play to an agreed total, e.g. 100.",
- tip:"Don't sit on melds for too long. If someone goes out, they count against you."},
-
-{id:"palace",n:"Shithead (aka Palace)",aka:"Shit Head, Palace, Karma, Idiot",p:[2,5],t:"m",k:["family","party"],
- why:"The backpacker's card game, played in hostels worldwide. Easy, tactical, and someone always ends up 'it'.",
- setup:"Deal each player 3 cards face down in a row, then 3 face up on top of those, then 3 into their hand. Before starting you may swap hand cards with your face-up cards. The rest is the stock.",
- play:["Take turns playing a card (or several of the same rank) equal to or higher than the top of the pile. If you can't, pick up the whole pile.",
- "Refill your hand to 3 from the stock while it lasts.",
- "Specials: a 2 resets the pile (anything can go on it). A 10 burns it (put the pile aside and play again). Four of the same rank in a row also burns it.",
- "When the stock and your hand are gone, play your face-up cards, then your face-down cards blind. If a blind card can't go, pick up the pile."],
- win:"Everyone tries to get out. The last player still holding cards loses, and deals next time.",
- tip:"Put your best cards (2s, 10s, Aces) face up at the start. They're your safety net later."},
-
-{id:"yaniv",n:"Yaniv",aka:"Yanif, Assaf",p:[2,5],t:"m",k:["family","party","classic"],need:"2 Jokers, pen & paper",
- why:"The backpacker classic from Israel: quick rounds, simple maths, and a big gamble every time someone calls.",
- setup:"Use a standard deck plus 2 Jokers (with 4 or more players, many shuffle two decks together). Deal 5 cards each. Turn up the top card of the stock to start the discard pile. Pick someone at random to start.",
- play:["You're trying to get the lowest hand. Ace = 1, 2-10 = face value, J/Q/K = 10, Joker = 0.",
- "On your turn, FIRST throw away one of these: a single card, a set of 2+ cards of the same rank, or a run of 3+ in a row in one suit (Ace is low only; a Joker can fill a gap in a run).",
- "THEN pick up exactly one card: the top of the stock, or one card from what the previous player just threw. If they threw a run or a set, you may only take the first or last card of it.",
- "Lay runs out in order so the end cards are visible, e.g. after 4-5-Joker-7 you could take the 4 or the 7.",
- "If the stock runs out, shuffle the discards (except the last throw) to make a new stock.",
- "CALLING: at the start of your turn, if your hand totals 5 or less, you may say 'Yaniv!' instead of playing. Everyone shows their hand."],
- win:"If you had the lowest hand, you score 0 and everyone else scores their hand total. But if anyone has the same or lower, that's 'ASSAF!': you score 30 plus your hand, and everyone else still scores their hand. Scores add up across rounds. Over 200 and you're out; the last player left wins. Land on exactly 100 and you drop to 50; exactly 200 drops to 100. The lowest hand starts the next round.",
- tip:"The call limit varies a lot. Many travellers allow 7 points. Agree it, and the Assaf penalty, before you start. Holding a Joker and calling early is the classic trap: someone else may be holding one too."},
-
-{id:"frustration",n:"Frustration (Contract Rummy)",aka:"Contract Rummy, May I",p:[3,5],t:"l",k:["family","classic"],need:"Two decks + Jokers, pen & paper",
- why:"Rummy with a different target every round. It gets harder each time, and the name tells you why.",
- setup:"Shuffle two decks together, plus one Joker fewer than the number of players (4 players = 3 Jokers). Jokers are wild. Deal 10 cards each in rounds 1-3 and 12 cards each in rounds 4-7. Turn up one card to start the discard pile; the rest is the stock. The player left of the dealer goes first, and the deal passes left each round.",
- play:["There are 7 rounds, each with a 'contract' you must collect before you can lay anything down. A set = 3 cards of the same rank. A run = 4+ cards in a row in one suit.",
- "Round 1: two sets. Round 2: one set + one run. Round 3: two runs. Round 4: three sets. Round 5: two sets + one run. Round 6: one set + two runs. Round 7: three runs.",
- "If you need two runs in the same suit, they must be separate. They can't join up into one long run.",
- "On your turn, draw from the stock or take the top discard, then discard one card.",
- "'May I?': if the player whose turn it is doesn't want the top discard, anyone else may ask for it, but they must also take the top stock card as a penalty. You can't do this twice in a row.",
- "Lay your whole contract down at once, on your turn. On later turns you may add cards to any sets and runs on the table.",
- "The round ends when someone gets rid of their last card.",
- "Round 7 is special: you must lay down every card in your hand at once (runs can be longer than 4), and there's no final discard."],
- win:"Everyone else scores penalty points for cards left in hand: 2-9 = face value, 10/J/Q/K = 10, Ace = 15, Joker = 15. After all 7 rounds, the lowest total wins.",
- tip:"For 6 or more players, add a third deck (a house rule). Many families play their own contracts, so agree them before you deal."},
-
-{id:"go-fish",n:"Go Fish",p:[2,6],t:"q",k:["kids","family"],
- why:"The perfect first game for young children, and it sneaks in a bit of memory practice.",
- setup:"Deal 7 cards each for 2-3 players, 5 each for more. The rest go in a messy 'pond' in the middle.",
- play:["On your turn, ask a player for a rank you already hold: 'Grandad, have you got any 7s?'",
- "If they do, they hand over all of them and you go again.",
- "If not: 'Go fish!' Take a card from the pond. If it's the rank you asked for, show it and go again. Otherwise your turn ends.",
- "When you collect all four of a rank (a 'book'), lay them down."],
- win:"When all 13 books are made, whoever has the most wins.",
- tip:"Remember who asked for what. It's the whole game."},
-
-{id:"snap",n:"Snap",p:[2,6],t:"q",k:["kids","fast"],
- why:"Fastest hands win. Ideal for small children and short waits.",
- setup:"Deal all the cards face down. Nobody looks.",
- play:["Take turns turning your top card onto your own face-up pile.",
- "When the top cards of any two piles match in rank, the first to shout 'SNAP!' wins both piles and puts them under their stack.",
- "If two people shout together, put the two piles in a middle 'snap pot'. The next person to match its top card shouts 'Snap pot!' and wins it."],
- win:"Whoever wins all the cards. You're out when you have none left.",
- tip:"For very young children, deal just the picture cards and Aces so matches come quickly."},
-
-{id:"slapjack",n:"Slapjack",p:[2,6],t:"q",k:["kids","fast"],
- why:"Even simpler than Snap. Only one card to watch for.",
- setup:"Deal all the cards face down. Nobody looks.",
- play:["Take turns flipping your top card onto a central pile.",
- "Whenever a Jack appears, everyone slaps it. The first hand on the Jack wins the whole pile.",
- "Slap anything that isn't a Jack and you give a card to the player who laid it."],
- win:"Whoever ends up with all the cards.",
- tip:"Flip the card away from yourself so you don't get a head start."},
-
-{id:"pairs",n:"Pairs (Memory)",p:[1,6],t:"m",k:["kids","family"],
- why:"No rules to learn. Good for very young children, and surprisingly competitive with adults.",
- setup:"Lay out all 52 cards face down in a neat grid (or use half the deck on a small table).",
- play:["On your turn, turn over any two cards.",
- "If they're the same rank (two 7s, two Queens), keep them and go again.",
- "If not, turn them back face down in the same place, and it's the next player's turn."],
- win:"When the table is clear, whoever has the most pairs wins.",
- tip:"For an easier game, pairs must also match colour."},
-
-{id:"old-maid",n:"Old Maid",p:[3,6],t:"m",k:["kids","family"],
- why:"A game of poker faces. Children love trying to keep a straight face.",
- setup:"Remove one Queen, leaving 51 cards. Deal them all.",
- play:["Everyone puts down any pairs from their hand, face up.",
- "On your turn, pick a card blind from the fanned hand of the player on your left.",
- "If it makes a pair, put the pair down. Then offer your own hand to the player on your right."],
- win:"Everyone gets out except the one stuck with the last odd Queen: the Old Maid. They lose.",
- tip:"Pull the Queen up a little in your fan to tempt someone into taking it."},
-
-{id:"sevens",n:"Sevens (Fan Tan)",p:[3,8],t:"m",k:["family","classic"],
- why:"Works for big groups, everyone stays involved, and the tactics are quietly mean.",
- setup:"Deal out all the cards (it's fine if some people have one more).",
- play:["Whoever has the 7♦ starts by playing it in the middle.",
- "On your turn, either play a 7 to start a new suit row, or play the next card up or down in a suit that's already going (8♦ or 6♦ next to the 7♦, and so on).",
- "If you can't play, you must pass. If you can play, you must."],
- win:"First to get rid of all their cards.",
- tip:"If you're holding the 6 or 8 that others need, keep it as long as you can and make them pass."},
-
-{id:"oh-hell",n:"Oh Hell",p:[3,7],t:"l",k:["strategy","family"],need:"Pen & paper",
- why:"Win exactly as many tricks as you said you would. Brilliant for a long evening.",
- setup:"Round 1: deal 1 card each. Round 2: 2 cards each, and so on up to 7 (or as high as the deck allows), then back down. After each deal, turn up the next card: its suit is trumps.",
- play:["Starting left of the dealer, each player bids how many tricks they'll win. Write them down.",
- "The dealer bids last and may NOT make the total of bids equal the number of tricks, so someone always fails.",
- "Play the tricks: follow suit if you can. Highest trump wins, or the highest card of the suit led."],
- win:"Hit your bid exactly: score 10 plus your bid. Miss (over or under): score 0. Highest total at the end wins.",
- tip:"Bidding zero is harder than it sounds. Get rid of your high cards early."},
-
-{id:"cheat",n:"Cheat",p:[3,8],t:"m",k:["family","party"],
- why:"A bluffing game. Lying is allowed, and getting caught is the fun part.",
- setup:"Deal out all the cards.",
- play:["The first player puts 1 or more cards face down on the pile and announces them as Aces: 'Two Aces'.",
- "The next player must play cards announced as 2s, then 3s, and so on up to King, then back to Aces.",
- "You may lie about what you're putting down. You have to, if you don't have the right rank.",
- "Anyone can call 'Cheat!'. Turn the last play over. If it was a lie, the liar picks up the whole pile. If it was true, the caller picks it up."],
- win:"First to get rid of all their cards (and survive the final challenge).",
- tip:"Tell the truth early so people believe your lies later."},
-
-{id:"spoons",n:"Spoons",p:[3,8],t:"q",k:["party","family","fast"],need:"Spoons (or any small objects)",
- why:"Chaos round the dinner table: watching everyone's hands is as important as watching your own.",
- setup:"Put spoons in the middle, one fewer than the number of players (sugar sachets or coins work when you're travelling). Deal 4 cards each.",
- play:["The dealer takes cards from the deck one at a time, keeps or swaps, and passes one card face down to the left.",
- "Everyone does the same at once: pick up the card passed to you, keep one, pass one on. Keep 4 at all times. The last player discards.",
- "When you get four of a kind, quietly take a spoon.",
- "Once one spoon goes, everyone grabs one. The person left without a spoon gets a letter: S, then P, O, O, N."],
- win:"Spell SPOON and you're out. The last player still in wins.",
- tip:"Taking the spoon very slowly and quietly is the best part."},
-
-{id:"president",n:"President",p:[4,8],t:"m",k:["party","family"],
- why:"Climb from bottom to top. The pecking order each hand makes it very funny.",
- setup:"Deal out all the cards. 2 is the highest card, then A, K … down to 3.",
- play:["The holder of 3♣ leads. You may lead a single card, a pair, three or four of the same rank.",
- "Going round, each player must play the same number of cards of a higher rank, or pass.",
- "When everyone passes, the last player to play clears the pile and leads again.",
- "Finishing order gives titles: first is President, then Vice-President … last is Scum."],
- win:"Next hand: Scum gives their 2 best cards to the President, who gives back any 2. The aim is to become President and stay there.",
- tip:"Insist that the President gets the comfy chair."},
-
-{id:"racing-demon",n:"Racing Demon",p:[2,8],t:"q",k:["fast","family","party"],need:"One deck per player (different backs)",
- why:"Everyone plays patience at once on shared piles. Loud and very quick.",
- setup:"Each player uses their own deck. Deal yourself a 13-card 'demon' pile with the top card face up, and 4 face-up cards in a row next to it. The rest is your hand.",
- play:["Everyone plays at the same time. Aces go into the middle as shared piles.",
- "Anyone can build on the middle piles, upwards in suit to King.",
- "On your own row, build down in alternating colours. Your top demon card can go to the middle or onto your row.",
- "Turn your hand three cards at a time and play from the top of that pile."],
- win:"First to empty their demon pile shouts 'Out!'. Score +1 for each of your cards in the middle and minus 2 for each left in your demon pile.",
- tip:"Sort the middle piles by card backs afterwards to count each player's cards."},
-
-{id:"chase-ace",n:"Chase the Ace",p:[3,10],t:"q",k:["party","family"],need:"3 coins per player",
- why:"The quickest group game there is: one card each and one decision.",
- setup:"Everyone starts with 3 lives (coins). Deal 1 card face down to each player.",
- play:["Starting left of the dealer, each player looks at their card and either keeps it or swaps it with the player on their left.",
- "Anyone holding a King turns it up and can refuse a swap.",
- "The dealer goes last and may swap with the top card of the deck.",
- "Everyone reveals. The lowest card (Ace is low) loses a life."],
- win:"Last player with any lives left.",
- tip:"Being handed a low card is the joy of the game. Watch the faces."},
-
-{id:"blackjack",n:"Blackjack / Pontoon",p:[2,7],t:"q",k:["party"],need:"Chips (matches, coins)",
- why:"Casino night in a hotel room. Everyone knows the idea already.",
- setup:"Pick a dealer (swap every few hands). Each player bets some chips. Deal 2 cards each; the dealer has one face up.",
- play:["Aim to get closer to 21 than the dealer without going over. Picture cards = 10, Ace = 1 or 11.",
- "On your turn, 'hit' (take another card) or 'stand' (stop). Over 21 and you're bust and lose your bet.",
- "The dealer then reveals their hidden card and must hit on 16 or under and stand on 17 or more."],
- win:"Beat the dealer: win your bet back. An Ace plus a 10-value card ('Blackjack') pays 1½ times. A tie gets your bet back.",
- tip:"If the dealer shows 2-6 and you have 12 or more, stand. They're likely to go bust."},
-
-{id:"durak",n:"Durak",p:[2,6],t:"m",k:["strategy","family"],need:"36 cards (6s to Aces)",
- why:"Russia's national card game: attack and defend, and nobody wants to be the last 'fool'.",
- setup:"Use only 6 to Ace (remove 2-5). Deal 6 each. Turn up the next card for trumps and put it face up under the stock.",
- play:["The attacker plays a card at the defender (the player on their left).",
- "The defender beats it with a higher card of the same suit, or any trump.",
- "Other players may add more attacking cards, but only of ranks already on the table, and no more than the defender can answer (max 6).",
- "If the defender beats everything, those cards are discarded and the defender attacks next.",
- "If they can't (or won't), they pick up all the cards and miss their turn to attack.",
- "After each attack, everyone refills to 6 from the stock, attacker first."],
- win:"Once the stock runs out, players who empty their hand are safe. The last player holding cards is the 'durak': the fool.",
- tip:"Save your trumps for when the stock is gone. They decide the end."},
-
-{id:"hearts",n:"Hearts",p:[4,4],t:"l",k:["strategy","classic"],need:"Pen & paper",
- why:"A game about avoiding points, with one bold move: 'shooting the moon'.",
- setup:"Deal 13 cards each. Each player passes 3 cards: left on the first hand, right on the next, across on the third, no pass on the fourth, then repeat.",
- play:["Whoever holds 2♣ leads it. Follow suit if you can, otherwise play anything. The highest card of the suit led wins the trick (no trumps).",
- "You can't lead a heart until a heart has been thrown on another suit ('hearts are broken').",
- "Each heart you take = 1 point. The Queen of Spades = 13 points."],
- win:"When someone reaches 100, the lowest score wins. SHOOT THE MOON: take every heart and the Queen of Spades, and everyone else gets 26 instead.",
- tip:"Pass away high spades if you don't have many spades to protect them."},
-
-{id:"whist",n:"Whist",p:[4,4],t:"m",k:["strategy","classic"],
- why:"Classic partnership tricks, and the gateway to Bridge if anyone catches the bug.",
- setup:"Partners sit opposite each other. Deal 13 cards each. The dealer's last card is shown to everyone: its suit is trumps.",
- play:["The player left of the dealer leads. Follow suit if you can.",
- "The highest trump wins the trick, or the highest card of the suit led.",
- "The winner of each trick leads the next. Partners win tricks together."],
- win:"Each partnership scores 1 point for every trick over 6. First to 5 points wins.",
- tip:"'Second hand low, third hand high' is the old rule of thumb."},
-
-{id:"spades",n:"Spades",p:[4,4],t:"l",k:["strategy"],need:"Pen & paper",
- why:"Partnership bidding with spades always trumps. Very satisfying with a regular four.",
- setup:"Partners sit opposite. Deal 13 cards each. Spades are always trumps.",
- play:["Everyone bids how many tricks they'll take. Add each partnership's bids together: that's their target.",
- "Left of the dealer leads. Follow suit if you can. Spades can't be led until one has been played on another suit.",
- "A bid of 'nil' means you promise to win no tricks at all."],
- win:"Make your target: 10 × bid, +1 for each extra trick (a 'bag'). Miss it: minus 10 × bid. Every 10 bags = minus 100. Nil: +100 if made, minus 100 if not. First to 500.",
- tip:"Overbidding costs less than collecting bags. Bid what you can count."},
-
-{id:"euchre",n:"Euchre",p:[4,4],t:"m",k:["strategy"],need:"24 cards (9s to Aces)",
- why:"Fast partnership game with an odd trick: the Jacks become the top trumps.",
- setup:"Use 9, 10, J, Q, K, A only. Partners sit opposite. Deal 5 each; turn up the top card of the remainder.",
- play:["Going round, each player may 'order it up' (the turned card's suit becomes trumps and the dealer takes that card and discards one) or pass.",
- "If all pass, go round again and anyone may name a different suit as trumps, or pass.",
- "Trump order: Jack of trumps (highest), Jack of the other suit of the same colour, then A, K, Q, 10, 9.",
- "Play 5 tricks, following suit. The partnership that chose trumps needs 3 tricks."],
- win:"Choosers win 3 or 4 tricks: 1 point. All 5: 2 points (4 if one player went alone without their partner). If they fail ('euchred'): the other side gets 2. First to 10.",
- tip:"Remember: the 'left bower' (the other Jack of the same colour) counts as a trump, not its own suit."},
-
-/* ---------------- ON YOUR OWN ---------------- */
-{id:"klondike",n:"Klondike (Patience)",p:[1,1],t:"m",k:["solo","classic"],
- why:"The patience everyone means when they say 'patience' or 'solitaire'.",
- setup:"Deal 7 piles left to right: 1 card, 2 cards … 7 cards. Turn the top card of each face up. The rest is the stock.",
- play:["Aim to build four piles (one per suit) from Ace up to King, above the layout.",
- "In the layout, build downwards in alternating colours (red 6 on black 7). You can move a whole face-up run together.",
- "When a face-down card is uncovered, turn it over. Only a King can go into an empty column.",
- "Turn the stock over 3 cards at a time (or 1 at a time for an easier game) and play from the top. When it runs out, turn the pile over and go again."],
- win:"Get all 52 cards onto the four Ace-to-King piles.",
- tip:"Always free the face-down cards in the longest columns first."},
-
-{id:"golf-solo",n:"Golf (Patience)",p:[1,1],t:"q",k:["solo"],
- why:"A 3-minute patience that fits on a tray table.",
- setup:"Deal 7 columns of 5 cards, face up and overlapping. Turn one card from the stock to start the waste pile.",
- play:["Move the uncovered card of any column onto the waste pile if it's one higher or one lower than the top card (suits don't matter).",
- "Keep chaining as long as you can. When you're stuck, turn the next stock card onto the waste pile.",
- "Strict rules: nothing goes on a King, and Ace and King don't connect."],
- win:"Clear all 35 cards. Your score is the number left; play 9 deals like a round of golf.",
- tip:"Look ahead along chains before you commit. Long runs win."},
-
-{id:"clock",n:"Clock Patience",p:[1,1],t:"q",k:["solo"],
- why:"Pure luck, no thinking: soothing when you're tired.",
- setup:"Deal 13 piles of 4 face down: 12 in a circle like a clock face, one in the centre.",
- play:["Turn up the top card of the centre pile. Slide it face up under the pile at its clock position (Ace = 1 o'clock … Jack = 11, Queen = 12, King = centre).",
- "Turn up the top face-down card of that pile and do the same with it.",
- "Keep going."],
- win:"You win if every card is turned face up. You lose if the fourth King turns up while there are still face-down cards.",
- tip:"About 1 game in 13 comes out. Enjoy the ride."},
-
-{id:"aces-up",n:"Aces Up",p:[1,1],t:"q",k:["solo"],
- why:"Five-minute patience with a single goal: end with only the four Aces.",
- setup:"Deal 4 cards face up in a row.",
- play:["If two or more of the top cards are the same suit, discard the lower ones of that suit (Ace is high).",
- "If a pile becomes empty, you may move any top card into it.",
- "When you can't do anything, deal 4 more cards, one on top of each pile."],
- win:"Finish with only the four Aces left on the table.",
- tip:"Save empty spaces for burying low cards that are blocking things."}
+{"id":"gin-rummy","n":"Gin Rummy","p":[2,2],"t":"l","k":["strategy","classic"],"need":"Pen & paper","why":"The classic two-player game. Quick to learn, with plenty of skill.","setup":"Deal 10 cards each. Turn the next card face up to start the discard pile. The rest is the stock.","play":["On your turn, take either the top card of the stock or the top discard, then throw one card onto the discard pile.","You're trying to make melds: sets (3 or 4 of the same rank) and runs (3+ in a row in one suit; Ace is low).","Cards not in a meld are 'deadwood': Ace = 1, number cards = face value, J/Q/K = 10.","When your deadwood totals 10 or less, you may 'knock': discard face down and lay out your hand.","Your opponent lays out theirs and may add their loose cards onto your melds (not allowed if you went Gin)."],"win":"The knocker scores the difference in deadwood. Gin (zero deadwood) scores 25 plus the opponent's deadwood. If the opponent's deadwood is equal or lower, they 'undercut' and score the difference plus 25. First to 100 wins. If the opponent's deadwood is equal or lower, they 'undercut' and score the difference plus 25. Gin can't be undercut.","tip":"Watch what your opponent picks up from the discard pile. It tells you exactly what they're collecting.","aka":"Gin, Gin Rum"},
+{"id":"cribbage","n":"Cribbage","p":[2,2],"t":"m","k":["strategy","classic"],"need":"Pen & paper (or a crib board)","why":"A pub favourite: clever, sociable and very satisfying once it clicks.","setup":"Deal 6 cards each. Each player puts 2 face down into the 'crib', a bonus hand that belongs to the dealer. Cut the deck and turn up the top card (the 'starter'). If it's a Jack, the dealer scores 2.","play":["THE PLAY: Take turns laying one card face up in front of you, calling the running total (J/Q/K = 10, A = 1). Never go past 31.","Score as you go: making 15 = 2, making 31 = 2, a pair with the last card = 2, three of a kind = 6, four = 12, a run of 3+ (in any order) = 1 per card.","If you can't play without passing 31, say 'Go'. Your opponent keeps playing, and whoever plays the last card scores 1. Then the count restarts at 0.","THE SHOW: Non-dealer counts their 4 cards plus the starter first, then the dealer, then the dealer counts the crib.","Count: each combination making 15 = 2, each pair = 2, runs = 1 per card, 4-card flush in hand = 4 (5 if the starter matches too; the crib only counts a 5-card flush), Jack of the starter's suit = 1."],"win":"First to 121 points.","tip":"Keep score in pencil in tens. Fives are gold (so many 10-cards make 15), so don't hand them to your opponent's crib.","aka":"Crib, Six-Card Cribbage"},
+{"id":"speed","n":"Speed","p":[2,2],"t":"q","k":["fast","family"],"why":"Frantic, noisy, five minutes long. No turns: you both play at once.","setup":"Each player gets 20 cards face down: pick up 5 as your hand, the other 15 are your stock. Put two side piles of 5 face down between you, and two single cards face down in the middle.","play":["Both flip a middle card at the same moment. Go!","Play from your hand onto either middle pile if your card is one higher or one lower (suits don't matter; Ace goes on King or 2).","Refill your hand to 5 from your stock whenever you like. Never hold more than 5.","When neither of you can go, both flip a card from the side piles onto the middle piles at the same moment and carry on."],"win":"First to get rid of every card wins.","tip":"Keep your eyes on both piles and play fast. Hesitating loses.","aka":"Spit"},
+{"id":"german-whist","n":"German Whist","p":[2,2],"t":"m","k":["strategy"],"why":"The best two-player trick-taking game: the first half decides the cards you fight with in the second.","setup":"Deal 13 each. Put the rest face down as the stock and turn its top card up. That card's suit is trumps.","play":["Non-dealer leads. Follow suit if you can, otherwise play anything. The highest trump wins the trick, or the highest card of the suit led.","First half: the trick winner takes the face-up stock card; the loser takes the next card face down (don't show it). Turn up a new stock card. These tricks don't count.","So you're playing to win the cards you want, not the trick itself.","Second half: once the stock is gone, play out your 13 cards. These tricks count."],"win":"Whoever wins more of the last 13 tricks wins the hand. Play first to 5 hands, or keep a running total.","tip":"In the first half, try to remember what your opponent picked up. You'll know the whole deck by the end."},
+{"id":"gops","n":"GOPS (Game of Pure Strategy)","p":[2,3],"t":"q","k":["strategy"],"why":"No luck at all: a short battle of bluffing and guessing what the other person will do.","setup":"Take out one suit (e.g. Diamonds), shuffle it and put it face down as the 'prize' pile. Each player takes a full suit of their own as their hand. Put the rest of the deck away.","play":["Turn up the top prize card.","Both players secretly choose a card from their hand and reveal them together.","The higher card wins the prize card (A = 1 point, numbers = face value, J = 11, Q = 12, K = 13). If it's a tie, nobody gets it. Some players carry it over to the next round.","The bid cards are discarded, and you can't use them again."],"win":"After all 13 prizes, highest total of prize cards wins.","tip":"Don't waste your King on a low prize. Sometimes throwing your 2 at a prize you know you'll lose is the smartest move.","aka":"Goofspiel, Game of Pure Strategy"},
+{"id":"casino","n":"Casino","p":[2,4],"t":"m","k":["strategy","classic"],"need":"Pen & paper","why":"A capturing game with real arithmetic and planning. An old favourite with grandparents.","setup":"Deal 4 cards each and 4 face up to the table. When everyone's hand is empty, deal 4 more each (none to the table) until the deck runs out.","play":["On your turn play one card to do one of these:","CAPTURE: take table cards of the same rank, or several cards adding up to your card (A = 1, 2-10 face value; J, Q and K only capture their own rank).","BUILD: put your card on a table card to make a total you can capture next turn, and announce it, e.g. 'building 9'. Others can capture your build.","TRAIL: if you can't or don't want to do either, just lay a card face up on the table.","At the very end, whoever made the last capture takes any cards left on the table."],"win":"Score: most cards 3, most spades 1, 10♦ ('Big Casino') 2, 2♠ ('Little Casino') 1, each Ace 1, each time you cleared the table 1. First to 21.","tip":"Guard the 10♦ and 2♠: those 3 points often decide the game.","aka":"Cassino"},
+{"id":"spite-malice","n":"Spite and Malice","p":[2,2],"t":"l","k":["strategy"],"need":"Two decks","why":"A long-running rivalry game: competitive patience with a nasty streak.","setup":"Shuffle two decks together. Each player gets a 20-card 'pay-off' pile, top card face up. Deal 5 to each hand; the rest is the shared stock.","play":["In the middle, up to three building piles each start with an Ace and go up to Queen, ignoring suit. Kings are wild.","Each player also has up to four personal discard piles in front of them.","On your turn, draw up to 5, then play cards from your hand, the top of your pay-off pile, or the top of your discard piles onto the middle piles.","If you use all 5 hand cards, draw 5 more and keep going.","End your turn by putting one hand card onto one of your discard piles. A finished middle pile (reaching Queen) is shuffled back into the stock."],"win":"First to get rid of their whole pay-off pile wins.","tip":"Block your opponent: never set up the card they need next for their pay-off pile.","aka":"Cat and Mouse"},
+{"id":"beggar","n":"Beggar My Neighbour","p":[2,4],"t":"m","k":["kids","family"],"why":"No decisions, just suspense. Perfect for young children or when you're very tired.","setup":"Deal out all the cards face down. Nobody looks at their pile.","play":["Take turns turning your top card onto a central pile.","When someone turns up a Jack, Queen, King or Ace, the next player must 'pay': 1 card for a Jack, 2 for a Queen, 3 for a King, 4 for an Ace.","If a court card or Ace turns up while paying, payment stops and the next player has to pay for that card instead.","If they pay in full without one, the player who demanded payment takes the whole pile."],"win":"Whoever ends up with all the cards.","tip":"Can go on for ages. Set a timer and whoever has the most cards when it goes off wins.","aka":"Beggar Your Neighbour, Strip Jack Naked, Beat Your Neighbour Out of Doors"},
+{"id":"kings-corner","n":"Kings in the Corner","p":[2,4],"t":"m","k":["family","kids"],"why":"Patience for a group. Easy enough for children, with a little strategy for adults.","setup":"Deal 7 cards each. Put the deck in the middle and lay 4 cards face up around it, one on each side, in a cross.","play":["On your turn, draw one card from the deck, then play as many cards as you like.","Build down in alternating colours on any pile (e.g. a black 6 on a red 7).","Kings go in the corners (the diagonal spaces) and start new piles.","You may move a whole pile onto another if it fits, then fill the empty space with any card."],"win":"First to empty their hand. Others score 10 per King and 1 per other card left. Lowest score after a few rounds wins.","tip":"Hold on to cards that would open a new pile until you need them.","aka":"Kings Corners, Kings in the Corners, Kings Corner"},
+{"id":"golf6","n":"Golf (Six-Card)","p":[2,6],"t":"m","k":["family","classic"],"need":"Pen & paper","why":"Easy to teach, nice to chat over, and it works for any group size.","setup":"Deal 6 cards face down to each player in two rows of three. Each player turns up any two of their cards. Turn up a card from the stock to start the discard pile.","play":["On your turn, draw from the stock or take the top discard.","Either swap it for one of your six cards (turn the new one face up and discard the old one), or, if it came from the stock, just discard it.","You're aiming for low points. A = 1, 2 = minus 2, 3-10 face value, J and Q = 10, K = 0.","Two cards of the same rank in the same column score 0.","When one player has all six cards face up, everyone else gets one more turn, then all cards are revealed."],"win":"Play 9 'holes' (rounds). Lowest total wins.","tip":"Grab 2s and Kings early, and try to pair up a column.","aka":"Six Card Golf, Hara Kiri, Polish Polka"},
+{"id":"ratscrew","n":"Egyptian Ratscrew","p":[2,6],"t":"q","k":["fast","family","party"],"why":"A slapping game: loud and fast, the one the children will ask for again.","setup":"Deal all the cards face down. Nobody looks at their pile.","play":["Take turns flipping your top card onto a central pile, away from yourself so you don't see it first.","SLAP the pile when you see a double (two of the same rank in a row) or a sandwich (same rank with one card between, e.g. 7-K-7). First hand on it wins the pile.","Face cards: if someone plays a J, Q, K or A, the next player gets that many chances to play a face card of their own (J 1, Q 2, K 3, A 4). If they fail, the face-card player takes the pile.","A wrong slap costs you a card, put face down under the pile.","If you run out, you can still slap your way back in."],"win":"Whoever ends up with all the cards.","tip":"Agree before you start whether long fingernails are allowed.","aka":"ERS, Egyptian Rat Screw, Egyptian War, Ratslap, Slap"},
+{"id":"war","n":"War","p":[2,2],"t":"m","k":["kids"],"why":"The first card game most children learn. Pure luck and plenty of drama.","setup":"Deal all the cards face down. Nobody looks.","play":["Both players turn their top card up at once. The higher card takes both (Ace high). Put them at the bottom of your pile.","If the cards tie, it's WAR: each puts 3 cards face down and 1 face up. The higher face-up card takes everything."],"win":"Whoever takes all the cards. Or, more realistically, has more when the timer goes off.","tip":"With 3 or 4 children, everyone turns a card and the highest takes them all.","aka":"Battle, Battle of the Cards"},
+{"id":"crazy-eights","n":"Crazy Eights","p":[2,7],"t":"m","k":["family","kids","classic"],"why":"The card game everyone sort of knows. Simple and good-natured.","setup":"Deal 7 cards each with 2 players, 5 each with more. Turn up one card to start the discard pile.","play":["On your turn, play a card that matches the top discard's suit or rank.","8s are wild: play one any time and choose the next suit.","If you can't play, draw from the stock until you can (or, quicker, draw one and pass)."],"win":"First to empty their hand wins the round. For a longer game, others score penalty points: 8 = 50, picture cards = 10, Ace = 1, others face value.","tip":"Playing it as Switch (or Black Jack)? The usual UK house rules: Ace changes the suit (instead of the 8), 2 = next player picks up 2 unless they add another 2, 8 = next player misses a go, black Jack = pick up 5 unless they play a black Jack or a red Jack cancels it, King = reverse. Agree them first!","aka":"Switch, Black Jack, Last Card, Two Four Jacks, Mau-Mau"},
+{"id":"knockout-whist","n":"Knockout Whist","p":[2,7],"t":"m","k":["family","classic"],"why":"The gentlest introduction to trick-taking games, and it gets more tense every round.","setup":"Deal 7 cards each. Turn up the next card: its suit is trumps.","play":["The player left of the dealer leads. Follow suit if you can, otherwise play anything. Highest trump wins, or the highest card of the suit led.","The trick winner leads the next one.","Anyone who wins no tricks in a round is knocked out.","The player who won the most tricks chooses trumps for the next round, which is dealt with one card fewer (6, then 5, … down to 1)."],"win":"The last player standing, or whoever wins the trick in the 1-card round.","tip":"Common kindness rule: the first person to win no tricks gets a 'dog's life': next round they get one card, which they can play to any trick (knock on the table to hold it back). Win a trick and they're back in; if not, they're out.","aka":"Trumps, Knock-Out Whist, Scrounge, Rat"},
+{"id":"rummy","n":"Rummy","p":[2,6],"t":"m","k":["family","classic"],"need":"Pen & paper","why":"Collect sets and runs. The family classic that most other card games grew out of.","setup":"Deal 10 each for 2 players, 7 each for 3-4, 6 each for 5-6. Turn up one card to start the discard pile.","play":["On your turn, draw the top card from the stock or the discard pile.","Lay down any melds you have: sets (3-4 of the same rank) or runs (3+ in a row in one suit).","You may also add single cards onto any meld already on the table, yours or anyone's.","Finish your turn by discarding one card."],"win":"First to get rid of all their cards wins the hand and scores the value of everyone else's leftover cards (pictures 10, Ace 1, others face value). Play to an agreed total, e.g. 100.","tip":"Don't sit on melds for too long. If someone goes out, they count against you.","aka":"Straight Rummy, Basic Rummy, Rum"},
+{"id":"palace","n":"Shithead (aka Palace)","aka":"Shit Head, Palace, Karma, Idiot, China Hand","p":[2,5],"t":"m","k":["family","party"],"why":"The backpacker's card game, played in hostels worldwide. Easy, tactical, and someone always ends up 'it'.","setup":"Deal each player 3 cards face down in a row, then 3 face up on top of those, then 3 into their hand. Before starting you may swap hand cards with your face-up cards. The rest is the stock.","play":["Take turns playing a card (or several of the same rank) equal to or higher than the top of the pile. If you can't, pick up the whole pile.","Refill your hand to 3 from the stock while it lasts.","Specials: a 2 can go on anything, and anything can go on a 2. A 10 can also go on anything and burns the pile (put it aside and play again). Four of the same rank in a row also burns it. Aces are high.","When the stock and your hand are gone, play your face-up cards, then your face-down cards blind. If a blind card can't go, pick up the pile."],"win":"Everyone tries to get out. The last player still holding cards loses, and deals next time.","tip":"Put your best cards (2s, 10s, Aces) face up at the start. They're your safety net later."},
+{"id":"yaniv","n":"Yaniv","aka":"Yanif, Assaf","p":[2,5],"t":"m","k":["family","party","classic"],"need":"2 Jokers, pen & paper","why":"The backpacker classic from Israel: quick rounds, simple maths, and a big gamble every time someone calls.","setup":"Use a standard deck plus 2 Jokers (with 4 or more players, many shuffle two decks together). Deal 5 cards each. Turn up the top card of the stock to start the discard pile. Pick someone at random to start.","play":["You're trying to get the lowest hand. Ace = 1, 2-10 = face value, J/Q/K = 10, Joker = 0.","On your turn, FIRST throw away one of these: a single card, a set of 2+ cards of the same rank, or a run of 3+ in a row in one suit (Ace is low only; a Joker can fill a gap in a run).","THEN pick up exactly one card: the top of the stock, or one card from what the previous player just threw. If they threw a run or a set, you may only take the first or last card of it.","Lay runs out in order so the end cards are visible, e.g. after 4-5-Joker-7 you could take the 4 or the 7.","If the stock runs out, shuffle the discards (except the last throw) to make a new stock.","CALLING: at the start of your turn, if your hand totals 5 or less, you may say 'Yaniv!' instead of playing. Everyone shows their hand."],"win":"If you had the lowest hand, you score 0 and everyone else scores their hand total. But if anyone has the same or lower, that's 'ASSAF!': you score 30 plus your hand, and everyone else still scores their hand. Scores add up across rounds. Over 200 and you're out; the last player left wins. Land on exactly 100 and you drop to 50; exactly 200 drops to 100. The lowest hand starts the next round.","tip":"The call limit varies a lot. Many travellers allow 7 points. Agree it, and the Assaf penalty, before you start. Holding a Joker and calling early is the classic trap: someone else may be holding one too."},
+{"id":"frustration","n":"Frustration (Contract Rummy)","aka":"Contract Rummy, May I","p":[3,5],"t":"l","k":["family","classic"],"need":"Two decks + Jokers, pen & paper","why":"Rummy with a different target every round. It gets harder each time, and the name tells you why.","setup":"Shuffle two decks together, plus one Joker fewer than the number of players (4 players = 3 Jokers). Jokers are wild. Deal 10 cards each in rounds 1-3 and 12 cards each in rounds 4-7. Turn up one card to start the discard pile; the rest is the stock. The player left of the dealer goes first, and the deal passes left each round.","play":["There are 7 rounds, each with a 'contract' you must collect before you can lay anything down. A set = 3 cards of the same rank. A run = 4+ cards in a row in one suit.","Round 1: two sets. Round 2: one set + one run. Round 3: two runs. Round 4: three sets. Round 5: two sets + one run. Round 6: one set + two runs. Round 7: three runs.","If you need two runs in the same suit, they must be separate. They can't join up into one long run.","On your turn, draw from the stock or take the top discard, then discard one card.","'May I?': if the player whose turn it is doesn't want the top discard, anyone else may ask for it, but they must also take the top stock card as a penalty. You can't do this twice in a row.","Lay your whole contract down at once, on your turn. On later turns you may add cards to any sets and runs on the table.","The round ends when someone gets rid of their last card.","Round 7 is special: you must lay down every card in your hand at once (runs can be longer than 4), and there's no final discard."],"win":"Everyone else scores penalty points for cards left in hand: 2-9 = face value, 10/J/Q/K = 10, Ace = 15, Joker = 15. After all 7 rounds, the lowest total wins.","tip":"For 6 or more players, add a third deck (a house rule). Many families play their own contracts, so agree them before you deal."},
+{"id":"go-fish","n":"Go Fish","p":[2,6],"t":"q","k":["kids","family"],"why":"The perfect first game for young children, and it sneaks in a bit of memory practice.","setup":"Deal 7 cards each for 2-3 players, 5 each for more. The rest go in a messy 'pond' in the middle.","play":["On your turn, ask a player for a rank you already hold: 'Grandad, have you got any 7s?'","If they do, they hand over all of them and you go again.","If not: 'Go fish!' Take a card from the pond. If it's the rank you asked for, show it and go again. Otherwise your turn ends.","When you collect all four of a rank (a 'book'), lay them down."],"win":"The game ends as soon as someone runs out of cards or the pond is empty. Whoever has the most books wins.","tip":"Remember who asked for what. It's the whole game.","aka":"Fish, Go Fishing, Fishing"},
+{"id":"snap","n":"Snap","p":[2,6],"t":"q","k":["kids","fast"],"why":"Fastest hands win. Ideal for small children and short waits.","setup":"Deal all the cards face down. Nobody looks.","play":["Take turns turning your top card onto your own face-up pile.","When the top cards of any two piles match in rank, the first to shout 'SNAP!' wins both piles and puts them under their stack.","If two people shout together, put the two piles in a middle 'snap pot'. The next person to match its top card shouts 'Snap pot!' and wins it."],"win":"Whoever wins all the cards. You're out when you have none left.","tip":"For very young children, deal just the picture cards and Aces so matches come quickly.","aka":"Snap Pot, Barnyard Snap"},
+{"id":"slapjack","n":"Slapjack","p":[2,6],"t":"q","k":["kids","fast"],"why":"Even simpler than Snap. Only one card to watch for.","setup":"Deal all the cards face down. Nobody looks.","play":["Take turns flipping your top card onto a central pile.","Whenever a Jack appears, everyone slaps it. The first hand on the Jack wins the whole pile.","Slap anything that isn't a Jack and you give a card to the player who laid it."],"win":"Whoever ends up with all the cards.","tip":"Flip the card away from yourself so you don't get a head start.","aka":"Slap Jack, Slaps"},
+{"id":"pairs","n":"Pairs (Memory)","p":[1,6],"t":"m","k":["kids","family"],"why":"No rules to learn. Good for very young children, and surprisingly competitive with adults.","setup":"Lay out all 52 cards face down in a neat grid (or use half the deck on a small table).","play":["On your turn, turn over any two cards.","If they're the same rank (two 7s, two Queens), keep them and go again.","If not, turn them back face down in the same place, and it's the next player's turn."],"win":"When the table is clear, whoever has the most pairs wins.","tip":"For an easier game, pairs must also match colour.","aka":"Pelmanism, Concentration, Memory, Matching Pairs, Pexeso"},
+{"id":"old-maid","n":"Old Maid","p":[3,6],"t":"m","k":["kids","family"],"why":"A game of poker faces. Children love trying to keep a straight face.","setup":"Remove one Queen, leaving 51 cards. Deal them all.","play":["Everyone puts down any pairs from their hand, face up.","On your turn, pick a card blind from the fanned hand of the player on your right.","If it makes a pair, put the pair down. Then offer your own hand, fanned face down, to the player on your left."],"win":"Everyone gets out except the one stuck with the last odd Queen: the Old Maid. They lose.","tip":"Pull the Queen up a little in your fan to tempt someone into taking it.","aka":"Black Peter, Schwarzer Peter, Le Pouilleux"},
+{"id":"sevens","n":"Sevens (Fan Tan)","p":[3,8],"t":"m","k":["family","classic"],"why":"Works for big groups, everyone stays involved, and the tactics are quietly mean.","setup":"Deal out all the cards (it's fine if some people have one more).","play":["Whoever has the 7♦ starts by playing it in the middle.","On your turn, either play a 7 to start a new suit row, or play the next card up or down in a suit that's already going (8♦ or 6♦ next to the 7♦, and so on).","If you can't play, you must pass. If you can play, you must."],"win":"First to get rid of all their cards.","tip":"If you're holding the 6 or 8 that others need, keep it as long as you can and make them pass.","aka":"Fan Tan, Parliament, Card Dominoes"},
+{"id":"oh-hell","n":"Oh Hell","p":[3,7],"t":"l","k":["strategy","family"],"need":"Pen & paper","why":"Win exactly as many tricks as you said you would. Brilliant for a long evening.","setup":"Round 1: deal 1 card each. Round 2: 2 cards each, and so on up to 7 (or as high as the deck allows), then back down. After each deal, turn up the next card: its suit is trumps. If every card has been dealt and there's none left to turn up, play that round with no trumps.","play":["Starting left of the dealer, each player bids how many tricks they'll win. Write them down.","The dealer bids last and may NOT make the total of bids equal the number of tricks, so someone always fails.","Play the tricks: follow suit if you can. Highest trump wins, or the highest card of the suit led."],"win":"Hit your bid exactly: score 10 plus your bid. Miss (over or under): score 0. Highest total at the end wins.","tip":"Bidding zero is harder than it sounds. Get rid of your high cards early.","aka":"Nomination Whist, Contract Whist, Up and Down the River, Blob, Oh Well"},
+{"id":"cheat","n":"Cheat","p":[3,8],"t":"m","k":["family","party"],"why":"A bluffing game. Lying is allowed, and getting caught is the fun part.","setup":"Deal out all the cards.","play":["The first player puts 1 or more cards face down on the pile and announces them as Aces: 'Two Aces'.","The next player must play cards announced as 2s, then 3s, and so on up to King, then back to Aces.","You may lie about what you're putting down. You have to, if you don't have the right rank.","Anyone can call 'Cheat!'. Turn the last play over. If it was a lie, the liar picks up the whole pile. If it was true, the caller picks it up."],"win":"First to get rid of all their cards (and survive the final challenge).","tip":"Tell the truth early so people believe your lies later.","aka":"I Doubt It, Bullshit, BS"},
+{"id":"spoons","n":"Spoons","p":[3,8],"t":"q","k":["party","family","fast"],"need":"Spoons (or any small objects)","why":"Chaos round the dinner table: watching everyone's hands is as important as watching your own.","setup":"Put spoons in the middle, one fewer than the number of players (sugar sachets or coins work when you're travelling). Deal 4 cards each.","play":["The dealer takes cards from the deck one at a time, keeps or swaps, and passes one card face down to the left.","Everyone does the same at once: pick up the card passed to you, keep one, pass one on. Keep 4 at all times. The last player discards.","When you get four of a kind, quietly take a spoon.","Once one spoon goes, everyone grabs one. The person left without a spoon gets a letter: S, then P, O, O, N."],"win":"Spell SPOON and you're out. The last player still in wins.","tip":"Taking the spoon very slowly and quietly is the best part.","aka":"Pig, Spoon"},
+{"id":"president","n":"President","p":[4,8],"t":"m","k":["party","family"],"why":"Climb from bottom to top. The pecking order each hand makes it very funny.","setup":"Deal out all the cards. 2 is the highest card, then A, K … down to 3.","play":["The holder of 3♣ leads. You may lead a single card, a pair, three or four of the same rank.","Going round, each player must play the same number of cards of a higher rank, or pass.","When everyone passes, the last player to play clears the pile and leads again.","Finishing order gives titles: first is President, then Vice-President … last is Scum."],"win":"Next hand: Scum gives their 2 best cards to the President, who gives back any 2. The aim is to become President and stay there.","tip":"Insist that the President gets the comfy chair.","aka":"Scum, Arsehole, Rich Man Poor Man, Capitalism, Warlords and Scumbags"},
+{"id":"racing-demon","n":"Racing Demon","p":[2,8],"t":"q","k":["fast","family","party"],"need":"One deck per player (different backs)","why":"Everyone plays patience at once on shared piles. Loud and very quick.","setup":"Each player uses their own deck. Deal yourself a 13-card 'demon' pile with the top card face up, and 4 face-up cards in a row next to it. The rest is your hand.","play":["Everyone plays at the same time. Aces go into the middle as shared piles.","Anyone can build on the middle piles, upwards in suit to King.","On your own row, build down in alternating colours. Your top demon card can go to the middle or onto your row.","Turn your hand three cards at a time and play from the top of that pile."],"win":"First to empty their demon pile shouts 'Out!'. Score +1 for each of your cards in the middle and minus 2 for each left in your demon pile.","tip":"Sort the middle piles by card backs afterwards to count each player's cards.","aka":"Nerts, Pounce, Peanuts, Squeal"},
+{"id":"chase-ace","n":"Chase the Ace","p":[3,10],"t":"q","k":["party","family"],"need":"3 coins per player","why":"The quickest group game there is: one card each and one decision.","setup":"Everyone starts with 3 lives (coins). Deal 1 card face down to each player.","play":["Starting left of the dealer, each player looks at their card and either keeps it or swaps it with the player on their left.","Anyone holding a King turns it up and can refuse a swap.","The dealer goes last and may swap with the top card of the deck.","Everyone reveals. The lowest card (Ace is low) loses a life."],"win":"Last player with any lives left.","tip":"Being handed a low card is the joy of the game. Watch the faces.","aka":"Cuckoo, Ranter Go Round, Screw Your Neighbour"},
+{"id":"blackjack","n":"Blackjack / Pontoon","p":[2,7],"t":"q","k":["party"],"need":"Chips (matches, coins)","why":"Casino night in a hotel room. Everyone knows the idea already.","setup":"Pick a dealer (swap every few hands). Each player bets some chips. Deal 2 cards each; the dealer has one face up.","play":["Aim to get closer to 21 than the dealer without going over. Picture cards = 10, Ace = 1 or 11.","On your turn, 'hit' (take another card) or 'stand' (stop). Over 21 and you're bust and lose your bet.","The dealer then reveals their hidden card and must hit on 16 or under and stand on 17 or more."],"win":"Beat the dealer, or still be in when the dealer goes bust: you keep your bet and win the same again. An Ace plus a 10-value card ('Blackjack') pays 1½ times your bet. A tie gets your bet back.","tip":"If the dealer shows 2-6 and you have 12 or more, stand. They're likely to go bust.","aka":"Pontoon, Twenty-One, Vingt-et-un, Vingt-un"},
+{"id":"durak","n":"Durak","p":[2,6],"t":"m","k":["strategy","family"],"need":"36 cards (6s to Aces)","why":"Russia's national card game: attack and defend, and nobody wants to be the last 'fool'.","setup":"Use only 6 to Ace (remove 2-5). Deal 6 each. Turn up the next card for trumps and put it face up under the stock.","play":["The attacker plays a card at the defender (the player on their left).","The defender beats it with a higher card of the same suit, or with any trump if the attacking card isn't a trump. A trump can only be beaten by a higher trump.","Other players may add more attacking cards, but only of ranks already on the table, and no more than the defender can answer (max 6).","If the defender beats everything, those cards are discarded and the defender attacks next.","If they can't (or won't), they pick up all the cards and miss their turn to attack.","After each attack, everyone refills to 6 from the stock, attacker first."],"win":"Once the stock runs out, players who empty their hand are safe. The last player holding cards is the 'durak': the fool.","tip":"Save your trumps for when the stock is gone. They decide the end.","aka":"Podkidnoy Durak, Fool, Russian Fool"},
+{"id":"hearts","n":"Hearts","p":[4,4],"t":"l","k":["strategy","classic"],"need":"Pen & paper","why":"A game about avoiding points, with one bold move: 'shooting the moon'.","setup":"Deal 13 cards each. Each player passes 3 cards: left on the first hand, right on the next, across on the third, no pass on the fourth, then repeat.","play":["Whoever holds 2♣ leads it. Follow suit if you can, otherwise play anything. The highest card of the suit led wins the trick (no trumps).","You can't lead a heart until a heart has been played on an earlier trick ('hearts are broken'), unless you have nothing but hearts left.","Each heart you take = 1 point. The Queen of Spades = 13 points."],"win":"When someone reaches 100, the lowest score wins. SHOOT THE MOON: take every heart and the Queen of Spades, and everyone else gets 26 instead.","tip":"Pass away high spades if you don't have many spades to protect them.","aka":"Black Lady, Black Maria"},
+{"id":"whist","n":"Whist","p":[4,4],"t":"m","k":["strategy","classic"],"why":"Classic partnership tricks, and the gateway to Bridge if anyone catches the bug.","setup":"Partners sit opposite each other. Deal 13 cards each. The dealer's last card is shown to everyone: its suit is trumps.","play":["The player left of the dealer leads. Follow suit if you can.","The highest trump wins the trick, or the highest card of the suit led.","The winner of each trick leads the next. Partners win tricks together."],"win":"Each partnership scores 1 point for every trick over 6. First to 5 points wins.","tip":"'Second hand low, third hand high' is the old rule of thumb.","aka":"Short Whist, English Whist, Classic Whist"},
+{"id":"spades","n":"Spades","p":[4,4],"t":"l","k":["strategy"],"need":"Pen & paper","why":"Partnership bidding with spades always trumps. Very satisfying with a regular four.","setup":"Partners sit opposite. Deal 13 cards each. Spades are always trumps.","play":["Everyone bids how many tricks they'll take. Add each partnership's bids together: that's their target.","Left of the dealer leads. Follow suit if you can. Spades can't be led until one has been played on another suit, unless you have only spades left.","A bid of 'nil' means you promise to win no tricks at all."],"win":"Make your target: 10 × bid, +1 for each extra trick (a 'bag'). Miss it: minus 10 × bid. Every 10 bags = minus 100. Nil: +100 if made, minus 100 if not. First to 500.","tip":"Overbidding costs less than collecting bags. Bid what you can count."},
+{"id":"euchre","n":"Euchre","p":[4,4],"t":"m","k":["strategy"],"need":"24 cards (9s to Aces)","why":"Fast partnership game with an odd trick: the Jacks become the top trumps.","setup":"Use 9, 10, J, Q, K, A only. Partners sit opposite. Deal 5 each; turn up the top card of the remainder.","play":["Going round, each player may 'order it up' (the turned card's suit becomes trumps and the dealer takes that card and discards one) or pass.","If all pass, go round again and anyone may name a different suit as trumps, or pass.","Trump order: Jack of trumps (highest), Jack of the other suit of the same colour, then A, K, Q, 10, 9.","Play 5 tricks, following suit. The partnership that chose trumps needs 3 tricks."],"win":"Choosers win 3 or 4 tricks: 1 point. All 5: 2 points (4 if one player went alone without their partner). If they fail ('euchred'): the other side gets 2. First to 10.","tip":"Remember: the 'left bower' (the other Jack of the same colour) counts as a trump, not its own suit.","aka":"Euker"},
+{"id":"klondike","n":"Klondike (Patience)","p":[1,1],"t":"m","k":["solo","classic"],"why":"The patience everyone means when they say 'patience' or 'solitaire'.","setup":"Deal 7 piles left to right: 1 card, 2 cards … 7 cards. Turn the top card of each face up. The rest is the stock.","play":["Aim to build four piles (one per suit) from Ace up to King, above the layout.","In the layout, build downwards in alternating colours (red 6 on black 7). You can move a whole face-up run together.","When a face-down card is uncovered, turn it over. Only a King can go into an empty column.","Turn the stock over 3 cards at a time (or 1 at a time for an easier game) and play from the top. When it runs out, turn the pile over and go again."],"win":"Get all 52 cards onto the four Ace-to-King piles.","tip":"Always free the face-down cards in the longest columns first.","aka":"Patience, Solitaire, American Patience"},
+{"id":"golf-solo","n":"Golf (Patience)","p":[1,1],"t":"q","k":["solo"],"why":"A 3-minute patience that fits on a tray table.","setup":"Deal 7 columns of 5 cards, face up and overlapping. Turn one card from the stock to start the waste pile.","play":["Move the uncovered card of any column onto the waste pile if it's one higher or one lower than the top card (suits don't matter).","Keep chaining as long as you can. When you're stuck, turn the next stock card onto the waste pile.","Strict rules: nothing goes on a King, and Ace and King don't connect."],"win":"Clear all 35 cards. Your score is the number left; play 9 deals like a round of golf. Clear all 35 cards. The deal ends when the stock is used up and you can't move. Your score is the number of cards left in the columns (if you clear them all, minus 1 for each card still in the stock). Play 9 deals like a round of golf: lowest total wins.","tip":"Look ahead along chains before you commit. Long runs win.","aka":"Golf Solitaire, One Foundation"},
+{"id":"clock","n":"Clock Patience","p":[1,1],"t":"q","k":["solo"],"why":"Pure luck, no thinking: soothing when you're tired.","setup":"Deal 13 piles of 4 face down: 12 in a circle like a clock face, one in the centre.","play":["Turn up the top card of the centre pile. Slide it face up under the pile at its clock position (Ace = 1 o'clock … Jack = 11, Queen = 12, King = centre).","Turn up the top face-down card of that pile and do the same with it.","Keep going."],"win":"You win if every card is turned face up. You lose if the fourth King turns up while there are still face-down cards.","tip":"About 1 game in 13 comes out. Enjoy the ride.","aka":"Sundial, Clocktime, Travellers"},
+{"id":"aces-up","n":"Aces Up","p":[1,1],"t":"q","k":["solo"],"why":"Five-minute patience with a single goal: end with only the four Aces.","setup":"Deal 4 cards face up in a row.","play":["If two or more of the top cards are the same suit, discard the lower ones of that suit (Ace is high).","If a pile becomes empty, you may move any top card into it.","When you can't do anything, deal 4 more cards, one on top of each pile."],"win":"Finish with only the four Aces left on the table.","tip":"Save empty spaces for burying low cards that are blocking things.","aka":"Idiot's Delight, Firing Squad, Aces High, Drivel"}
 ];
 
 
 /* ---- extra per game: signature cards, who goes first, extra rules, worked example, scorepad, diagram ---- */
 const X = {
- "gin-rummy":{sig:["7S","8S","9S"],first:"The non-dealer may take the first face-up card. If they don't want it, the dealer may. If neither does, the non-dealer draws from the stock and play carries on.",
-   more:["If only 2 cards are left in the stock and nobody has knocked, the hand is a draw. Shuffle and redeal."],
-   eg:"You knock holding 7♠ 8♠ 9♠, K♣ K♦ K♥ and loose cards A, 2, 3, 4 (deadwood 10). Your opponent's deadwood after laying off is 25. You score 25 − 10 = 15.",
-   score:{dir:"high",end:"target",n:100},dg:"gin"},
- "cribbage":{sig:["5H","JC","5S"],first:"Cut the deck: lowest card deals first, and the deal alternates every hand. The non-dealer plays first in the pegging.",
-   more:["When nobody can play, the last card scores 1 for 'Go' (2 if it makes exactly 31), and the count restarts at 0 with the other player."],
-   eg:"Your hand is 5♥ 5♠ 4♦ J♣ and the starter is 6♣. Fifteens: J+5, J+5, 4+5+6, 4+5+6 = 8. The pair of 5s = 2. Runs: 4-5-6 twice = 6. Jack matching the starter's suit = 1. Total 17.",
-   score:{dir:"high",end:"target",n:121},dg:"cribbage"},
- "speed":{sig:["6D","7C","8H"],first:"Nobody: you both flip and play at once.",dg:"speed"},
- "german-whist":{sig:["QH","AH"],first:"The non-dealer leads the first trick. After that, whoever won the last trick leads.",score:{dir:"high",end:"target",n:5,unit:"hands won"}},
- "gops":{sig:["KD","7S","9C"],first:"Nobody: you both reveal at the same time.",score:{dir:"high",end:"none"}},
- "casino":{sig:["10D","2S"],first:"The player to the dealer's left.",score:{dir:"high",end:"target",n:21}},
- "spite-malice":{sig:["AH","2C","KS"],first:"Whoever has the higher top card on their pay-off pile goes first.",dg:"spite"},
- "beggar":{sig:["JH","QS","KC","AD"],first:"The player to the dealer's left."},
- "kings-corner":{sig:["KH","QS","JD"],first:"The player to the dealer's left.",score:{dir:"low",end:"none"},dg:"kings"},
- "golf6":{sig:["2C","KH","KS"],first:"The player to the dealer's left.",
-   eg:"Columns K/K = 0 (a pair), 2/7 = −2 + 7 = 5, Q/A = 10 + 1 = 11. Total 16 for the hole.",
-   score:{dir:"low",end:"rounds",n:9,neg:true},dg:"golf6"},
- "ratscrew":{sig:["7H","KS","7C"],first:"The player to the dealer's left."},
- "war":{sig:["AS","AD"]},
- "crazy-eights":{sig:["8H","8S"],first:"The player to the dealer's left.",more:["If the stock runs out, turn the discard pile over (keeping the top card) to make a new one."],score:{dir:"low",end:"none"}},
- "knockout-whist":{sig:["QD","KD","AD"],first:"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads."},
- "rummy":{sig:["4H","4C","4S"],first:"The player to the dealer's left.",more:["If the stock runs out, turn the discard pile over (without shuffling) to make a new stock."],score:{dir:"high",end:"target",n:100}},
- "palace":{sig:["2H","10S","AC"],first:"The player to the dealer's left. A popular alternative: whoever holds a 3 starts.",dg:"palace"},
- "yaniv":{sig:["JK","AH","2S"],
-   eg:"You call 'Yaniv' with A + 2 + 2 = 5. Someone else has Joker + 4 = 4. Assaf! You score 30 + 5 = 35, they score 4, everyone else scores their hand.",
-   score:{dir:"low",end:"out",n:200,yaniv:true},dg:"yaniv"},
- "frustration":{sig:["7H","7C","JK","4D"],
-   eg:"Round 2 (one set + one run): 7♥ 7♣ 7♠ and 4♦ 5♦ 6♦ 7♦ is a contract. A Joker could stand in for any one of those cards.",
-   score:{dir:"low",end:"rounds",n:7},dg:"frustration"},
- "go-fish":{sig:["7H","7S","7D","7C"],first:"The player to the dealer's left."},
- "snap":{sig:["QH","QS"],first:"The player to the dealer's left."},
- "slapjack":{sig:["5C","JH"],first:"The player to the dealer's left."},
- "pairs":{sig:["9D","XX","9C"],first:"The youngest player."},
- "old-maid":{sig:["QS","XX"],first:"The player to the dealer's left draws first."},
- "sevens":{sig:["6D","7D","8D"],first:"Whoever holds the 7♦."},
- "oh-hell":{sig:["3S","AH","KH"],first:"The player to the dealer's left bids first and leads the first trick. After that, whoever won the last trick leads.",
-   eg:"Bid 2, won 2: score 12. Bid 0, won 0: score 10. Bid 3, won 2: score 0.",
-   score:{dir:"high",end:"none"}},
- "cheat":{sig:["AH","XX","XX"],first:"The player to the dealer's left."},
- "spoons":{sig:["9H","9C","9S"],first:"The dealer starts the passing."},
- "president":{sig:["2S","2H"]},
- "racing-demon":{sig:["AH","AS","AC","AD"],first:"Everyone at once: someone shouts 'Go!'",score:{dir:"high",end:"none"},dg:"demon"},
- "chase-ace":{sig:["AS","KC"],first:"The player to the dealer's left."},
- "blackjack":{sig:["AS","KH"]},
- "durak":{sig:["9C","JC","6H"],first:"In the first hand, whoever holds the lowest trump attacks first. After that, play moves to the left."},
- "hearts":{sig:["QS","AH"],first:"Whoever holds the 2♣ leads it to the first trick. After that, whoever won the last trick leads.",
-   more:["On the first trick you can't play a heart or the Q♠ unless you have nothing else."],
-   eg:"You took 4 hearts and the Q♠ this hand: 4 + 13 = 17 points against you.",
-   score:{dir:"low",end:"ends",n:100}},
- "whist":{sig:["KS","AS","4S"],first:"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads.",score:{dir:"high",end:"target",n:5,teams:true}},
- "spades":{sig:["AS","2S"],first:"The player to the dealer's left bids first and leads the first trick.",
-   eg:"You bid 4 and your partner bids 3, so your target is 7. You take 8 tricks: 70 + 1 = 71, plus 1 bag.",
-   score:{dir:"high",end:"target",n:500,teams:true,neg:true}},
- "euchre":{sig:["JC","JS"],first:"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads.",
-   more:["When the dealer picks up the turned card, they discard any one card face down.",
-         "GOING ALONE: the player who chose trumps may say 'alone'. Their partner puts their cards face down and sits the hand out."],
-   score:{dir:"high",end:"target",n:10,teams:true}},
- "klondike":{sig:["KS","QH","JC"],dg:"klondike"},
- "golf-solo":{sig:["4H","5S","6D"],dg:"golfsolo"},
- "clock":{sig:["XX","KS"],dg:"clock"},
- "aces-up":{sig:["AS","AH"],dg:"acesup"}
+"gin-rummy":{"sig":["7S","8S","9S"],"first":"The non-dealer may take the first face-up card. If they don't want it, the dealer may. If neither does, the non-dealer draws from the stock and play carries on.","more":["If only 2 cards are left in the stock and nobody has knocked, the hand is a draw. Shuffle and redeal."],"eg":"You knock holding 7♠ 8♠ 9♠, K♣ K♦ K♥ and loose cards A♥ 2♣ 3♦ 4♠ (deadwood 10). Your opponent's deadwood after laying off is 25. You score 25 − 10 = 15.","score":{"dir":"high","end":"target","n":100},"dg":"gin"},
+"cribbage":{"sig":["5H","JC","5S"],"first":"Cut the deck: lowest card deals first, and the deal alternates every hand. The non-dealer plays first in the pegging.","more":["When nobody can play, the last card scores 1 for 'Go' (2 if it makes exactly 31), and the count restarts at 0 with the other player."],"eg":"Your hand is 5♥ 5♠ 4♦ J♣ and the starter is 6♣. Fifteens: J+5, J+5, 4+5+6, 4+5+6 = 8. The pair of 5s = 2. Runs: 4-5-6 twice = 6. Jack matching the starter's suit = 1. Total 17.","score":{"dir":"high","end":"target","n":121},"dg":"cribbage"},
+"speed":{"sig":["6D","7C","8H"],"first":"Nobody: you both flip and play at once.","dg":"speed","more":["If the side piles run out, shuffle the middle piles (leaving each top card) and use them as new side piles."]},
+"german-whist":{"sig":["QH","AH"],"first":"The non-dealer leads the first trick. After that, whoever won the last trick leads.","score":{"dir":"high","end":"target","n":5,"unit":"hands won"}},
+"gops":{"sig":["KD","7S","9C"],"first":"Nobody: you both reveal at the same time.","score":{"dir":"high","end":"none"}},
+"casino":{"sig":["10D","2S"],"first":"The player to the dealer's left.","score":{"dir":"high","end":"target","n":21},"more":["BUILD: put your card on a table card to make a total you can capture next turn, and announce it, e.g. 'building 9'. You must hold a card of that value. Others can capture your build. While your build is on the table you can't just trail."]},
+"spite-malice":{"sig":["AH","2C","KS"],"first":"Whoever has the higher top card on their pay-off pile goes first.","dg":"spite","more":["You can only play the top card of a discard pile, and you can't move cards between discard piles. If the stock runs out, the game is a draw."]},
+"beggar":{"sig":["JH","QS","KC","AD"],"first":"The player to the dealer's left.","more":["If they pay in full without one, the player who demanded payment takes the whole pile, puts it face down under their own cards and turns the next card. If you run out of cards, you're out."]},
+"kings-corner":{"sig":["KH","QS","JD"],"first":"The player to the dealer's left.","score":{"dir":"low","end":"none"},"dg":"kings","more":["Kings go in the corners (the diagonal spaces) and start new piles. Only a King can go in an empty corner. If a King is dealt into the cross, move it to a corner and fill the gap from your hand."]},
+"golf6":{"sig":["2C","KH","KS"],"first":"The player to the dealer's left.","eg":"Columns K/K = 0 (a pair), 2/7 = −2 + 7 = 5, Q/A = 10 + 1 = 11. Total 16 for the hole.","score":{"dir":"low","end":"rounds","n":9,"neg":true},"dg":"golf6"},
+"ratscrew":{"sig":["7H","KS","7C"],"first":"The player to the dealer's left.","more":["Face cards: if someone plays a J, Q, K or A, the next player gets that many chances to play a face card of their own (J 1, Q 2, K 3, A 4). If they manage it, the player after them must now answer that card in the same way. If they fail, whoever played the last face card takes the pile.","Whoever wins the pile puts it face down under their own stack and starts the next pile."]},
+"war":{"sig":["AS","AD"],"more":["If you haven't enough cards to finish a war, use your last card face up as your war card. If you have no cards left at all, you lose."]},
+"crazy-eights":{"sig":["8H","8S"],"first":"The player to the dealer's left.","more":["If the stock runs out, turn the discard pile over (keeping the top card) to make a new one.","When you're down to one card, say 'Last card!' before the next player's turn. Forget, and you pick up 2.","If the first card turned up is an 8, the dealer chooses the suit."],"score":{"dir":"low","end":"none"}},
+"knockout-whist":{"sig":["QD","KD","AD"],"first":"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads.","more":["The player who won the most tricks looks at their new cards and then chooses trumps for the next round, which is dealt with one card fewer (6, then 5, down to 1). If there's a tie for most tricks, the tied players cut the cards for the choice."]},
+"rummy":{"sig":["4H","4C","4S"],"first":"The player to the dealer's left.","more":["If the stock runs out, turn the discard pile over (without shuffling) to make a new stock.","Aces are low: A-2-3 is a run, but Q-K-A is not.","Finish your turn by discarding one card. If you took the top discard this turn, you can't throw that same card back."],"score":{"dir":"high","end":"target","n":100}},
+"palace":{"sig":["2H","10S","AC"],"first":"The player to the dealer's left. A popular alternative: whoever holds a 3 starts.","dg":"palace","more":["When the stock and your hand are gone, play your face-up cards, then your face-down cards blind, one per turn. If a blind card can't go, pick up the pile, including that card."]},
+"yaniv":{"sig":["JK","AH","2S"],"eg":"You call 'Yaniv' with A + 2 + 2 = 5. Someone else has Joker + 4 = 4. Assaf! You score 30 + 5 = 35, they score 4, everyone else scores their hand.","score":{"dir":"low","end":"out","n":200,"yaniv":true},"dg":"yaniv"},
+"frustration":{"sig":["7H","7C","JK","4D"],"eg":"Round 2 (one set + one run): 7♥ 7♣ 7♠ and 4♦ 5♦ 6♦ 7♦ is a contract. A Joker could stand in for any one of those cards.","score":{"dir":"low","end":"rounds","n":7},"dg":"frustration"},
+"go-fish":{"sig":["7H","7S","7D","7C"],"first":"The player to the dealer's left."},
+"snap":{"sig":["QH","QS"],"first":"The player to the dealer's left.","more":["When your face-down stack runs out, turn your face-up pile over and carry on.","Shout 'Snap!' when there's no match and your face-up pile goes into the middle as a snap pot."]},
+"slapjack":{"sig":["5C","JH"],"first":"The player to the dealer's left.","more":["If you run out of cards, you can still slap the next Jack. Win it and you're back in; miss it and you're out.","If two people slap together, the hand underneath (touching the card) wins."]},
+"pairs":{"sig":["9D","XX","9C"],"first":"The youngest player."},
+"old-maid":{"sig":["QS","XX"],"first":"The player to the dealer's left draws first.","more":["When you have no cards left, you're safe and drop out. Play carries on round the table without you."]},
+"sevens":{"sig":["6D","7D","8D"],"first":"Whoever holds the 7♦."},
+"oh-hell":{"sig":["3S","AH","KH"],"first":"The player to the dealer's left bids first and leads the first trick. After that, whoever won the last trick leads.","eg":"Bid 2, won 2: score 12. Bid 0, won 0: score 10. Bid 3, won 2: score 0.","score":{"dir":"high","end":"none"}},
+"cheat":{"sig":["AH","XX","XX"],"first":"The player to the dealer's left."},
+"spoons":{"sig":["9H","9C","9S"],"first":"The dealer starts the passing.","more":["If the deck runs out, turn the discard pile over and use it as the new deck.","When someone is out, take one spoon away so there's always one fewer spoon than players."]},
+"president":{"sig":["2S","2H"],"first":"First hand: whoever holds the 3♣. After that, the President leads the first trick.","more":["Going round, each player must play the same number of cards of a higher rank, or pass. Passing doesn't stop you playing when it comes back round to you."]},
+"racing-demon":{"sig":["AH","AS","AC","AD"],"first":"Everyone at once: someone shouts 'Go!'","score":{"dir":"high","end":"none"},"dg":"demon","more":["If one of your four row spaces empties, fill it with your top demon card, or a card from your hand pile or another row.","When you've been through your hand, turn the pile over without shuffling and go through it again, three at a time."]},
+"chase-ace":{"sig":["AS","KC"],"first":"The player to the dealer's left.","more":["Everyone reveals. The lowest card (Ace is low) loses a life. If two or more tie for lowest, they all lose a life.","The dealer goes last and may swap with the top card of the deck. If that card is a King, the dealer must keep their own card."]},
+"blackjack":{"sig":["AS","KH"],"more":["Playing Pontoon instead? 'Twist' means take a card, 'stick' means stop (only on 15 or more), and 'buy' means pay more for a face-down card. Five cards without going bust is a five-card trick and beats everything except a pontoon (Ace plus a 10-value card). The dealer has no fixed rule, plays their own hand, and wins all ties. Pontoons and five-card tricks are paid double."]},
+"durak":{"sig":["9C","JC","6H"],"first":"In the first hand, whoever holds the lowest trump attacks first. After that, play moves to the left. In later hands, the durak deals and the player on the dealer's left attacks first."},
+"hearts":{"sig":["QS","AH"],"first":"Whoever holds the 2♣ leads it to the first trick. After that, whoever won the last trick leads.","more":["On the first trick you can't play a heart or the Q♠ unless you have nothing else."],"eg":"You took 4 hearts and the Q♠ this hand: 4 + 13 = 17 points against you.","score":{"dir":"low","end":"ends","n":100}},
+"whist":{"sig":["KS","AS","4S"],"first":"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads.","score":{"dir":"high","end":"target","n":5,"teams":true}},
+"spades":{"sig":["AS","2S"],"first":"The player to the dealer's left bids first and leads the first trick.","eg":"You bid 4 and your partner bids 3, so your target is 7. You take 8 tricks: 70 + 1 = 71, plus 1 bag.","score":{"dir":"high","end":"target","n":500,"teams":true,"neg":true},"more":["If you bid nil, your tricks don't count towards your partner's bid, but they do count as bags for your side."]},
+"euchre":{"sig":["JC","JS"],"first":"The player to the dealer's left leads the first trick. After that, whoever won the last trick leads.","more":["When the dealer picks up the turned card, they discard any one card face down.","GOING ALONE: the player who chose trumps may say 'alone'. Their partner puts their cards face down and sits the hand out.","If all pass, turn the card face down and go round again: anyone may name a different suit as trumps, or pass. If everyone passes again, throw the cards in and the next player deals.","If someone goes alone, the player to their left leads the first trick."],"score":{"dir":"high","end":"target","n":10,"teams":true}},
+"klondike":{"sig":["KS","QH","JC"],"dg":"klondike"},
+"golf-solo":{"sig":["4H","5S","6D"],"dg":"golfsolo"},
+"clock":{"sig":["XX","KS"],"dg":"clock"},
+"aces-up":{"sig":["AS","AH"],"dg":"acesup"}
 };
 
 /* ---------- card rendering ---------- */
@@ -908,12 +531,7 @@ function renderList(){
   $("#count").textContent=`${r.length} game${r.length===1?"":"s"}`;
   $("#clear").style.visibility=(st.who||st.time||st.kind||st.starred||st.q)?"visible":"hidden";
   if(!r.length){$("#list").innerHTML=`<div class="empty">No games match. Try removing a filter.</div>`;return;}
-  $("#list").innerHTML=r.map((g,i)=>{const s=(xg(g).sig||["AS"]).slice(0,3);
-    return `<div class="g" data-id="${g.id}" style="animation-delay:${Math.min(i,8)*35}ms">
-     <div class="sig">${fan(s,14,3).replace(/animation-delay:[^;"]+;?/g,"")}</div>
-     <div style="flex:1;min-width:0"><h3>${esc(g.n)}</h3><p class="why">${esc(g.why)}</p>
-     <div class="meta"><span class="tag">${ptext(g)}</span><span class="tag">${TIME[g.t]}</span>${g.need?`<span class="tag need">${esc(g.need)}</span>`:""}</div></div>
-     <button class="star ${favs.has(g.id)?"on":""}" data-fav="${g.id}" aria-label="Star">${favs.has(g.id)?"★":"☆"}</button></div>`;}).join("");
+  $("#list").innerHTML=r.map(tileHTML).join("");
 }
 function render(){renderControls();renderList();}
 
@@ -925,8 +543,10 @@ function stepsOf(g){
   s.push(["Winning",g.win]);
   if(x.eg) s.push(["Example",x.eg]);
   if(g.tip) s.push(["Tip",g.tip]);
+  const n=(localStorage.getItem("cg-notes-"+g.id)||"").trim(); if(n) s.push(["📝 Our rules",n]);
   return s;
 }
+const nKey=id=>"cg-notes-"+id;
 function openGame(g){
   const x=xg(g), v=$("#game");
   v.innerHTML=`<div class="gTop"><div class="wrap">
@@ -943,7 +563,10 @@ function openGame(g){
     <div class="sec"><h4>Winning</h4><p>${esc(g.win)}</p>
       ${x.eg?`<div class="callout eg"><b>Example</b>${esc(x.eg)}</div>`:""}
       ${g.tip?`<div class="callout tip"><b>Tip</b>${esc(g.tip)}</div>`:""}</div>
+    <div class="sec"><h4>📝 Our rules</h4><textarea class="notes" id="notes" placeholder="Play it differently? Write your family's own rules here, e.g. &quot;10s burn the pile&quot; or &quot;Yaniv on 7&quot;. Saved on this phone, and shown in Teach me."></textarea><div class="notesSaved" id="notesSaved"></div></div>
   </div></div>`;
+  const ta=$("#notes"); ta.value=localStorage.getItem(nKey(g.id))||""; let tm;
+  ta.oninput=()=>{clearTimeout(tm); tm=setTimeout(()=>{const v=ta.value.trim(); v?localStorage.setItem(nKey(g.id),ta.value):localStorage.removeItem(nKey(g.id)); $("#notesSaved").textContent=v?"✓ Saved":"";},400);};
   show(v);
 }
 
@@ -1009,7 +632,7 @@ function show(v){document.querySelectorAll(".view").forEach(x=>{if(x!==v)x.class
 function hideAll(){document.querySelectorAll(".view").forEach(x=>x.classList.remove("open")); document.body.style.overflow=""; if(wake){wake.release().catch(()=>{});wake=null;}}
 function route(){
   const [id,mode]=location.hash.slice(1).split("/"); const g=GAMES.find(x=>x.id===id);
-  if(!g) return hideAll();
+  if(!g){renderList(); if(typeof renderSide==="function") renderSide(); return hideAll();}
   if(mode!=="teach"&&wake){wake.release().catch(()=>{});wake=null;}
   if(mode==="teach") openTeach(g,0); else if(mode==="score"&&xg(g).score) openScore(g); else openGame(g);
 }
@@ -1080,7 +703,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
     navigator.serviceWorker.ready.then(()=>{const r=$("#ready"); r.innerHTML="<b>✓</b> Saved on this device: works offline"; r.hidden=false;});
   }
   if(standalone){
-    if(!localStorage.getItem("cg-welcomed")){localStorage.setItem("cg-welcomed","1"); setTimeout(()=>toast("You're all set. Card Games now works offline."),600);}
+    if(!localStorage.getItem("cg-welcomed")){localStorage.setItem("cg-welcomed","1"); setTimeout(()=>toast("You're all set, Kate. It now works offline."),600);}
     return;
   }
   if(localStorage.getItem("cg-inst-hide")) return;
@@ -1088,9 +711,9 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 
   let deferred=null;
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;
-    body.innerHTML=`<button type="button" class="instBtn" id="doInstall">Install Card Games</button><p class="instNote">One tap. It'll appear with your other apps.</p>`;
+    body.innerHTML=`<button type="button" class="instBtn" id="doInstall">Install Kate's Cards</button><p class="instNote">One tap. It'll appear with your other apps.</p>`;
     box.hidden=false;
-    $("#doInstall").onclick=async()=>{deferred.prompt(); const c=await deferred.userChoice; deferred=null; if(c.outcome==="accepted"){box.hidden=true;toast("Installed! Look for Card Games on your home screen.");}};
+    $("#doInstall").onclick=async()=>{deferred.prompt(); const c=await deferred.userChoice; deferred=null; if(c.outcome==="accepted"){box.hidden=true;toast("Installed! Look for Kate's Cards on your home screen.");}};
   });
   window.addEventListener("appinstalled",()=>{box.hidden=true;});
 
@@ -1116,7 +739,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 let tab="games";
 function tileHTML(g,i){const s=(xg(g).sig||["AS"]).slice(0,3);
   return `<div class="g" data-id="${g.id}" style="animation-delay:${Math.min(i,8)*35}ms"><div class="sig">${fan(s,14,3).replace(/animation-delay:[^;"]+;?/g,"")}</div>
-  <div style="flex:1;min-width:0"><h3>${esc(g.n)}</h3><p class="why">${esc(g.why)}</p><div class="meta"><span class="tag">${ptext(g)}</span><span class="tag">${TIME[g.t]}</span>${g.need?`<span class="tag need">${esc(g.need)}</span>`:""}</div></div>
+  <div style="flex:1;min-width:0"><h3>${esc(g.n)}</h3><p class="why">${esc(g.why)}</p><div class="meta"><span class="tag">${ptext(g)}</span><span class="tag">${TIME[g.t]}</span>${g.need?`<span class="tag need">${esc(g.need)}</span>`:""}${localStorage.getItem("cg-notes-"+g.id)?`<span class="tag ours">📝 Our rules</span>`:""}</div></div>
   <button class="star ${favs.has(g.id)?"on":""}" data-fav="${g.id}" aria-label="Star">${favs.has(g.id)?"★":"☆"}</button></div>`;}
 function renderSide(){
   const sg=GAMES.filter(g=>favs.has(g.id));
@@ -1132,7 +755,7 @@ function setTab(t){
   window.scrollTo(0,0); topbar();
 }
 function topbar(){
-  const names={games:"Card Games",starred:"Starred",scores:"Scores",help:"Help"};
+  const names={games:"Kate's Card Games",starred:"Starred",scores:"Scores",help:"Help"};
   $("#topTitle").textContent=names[tab];
   $("#topbar").classList.toggle("show", tab==="games" ? scrollY>170 : scrollY>40);
 }

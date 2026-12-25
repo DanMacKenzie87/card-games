@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Card Games",
+  "name": "Kate's Card Games",
   "description": "Rules, diagrams and scorepads for 40 card games. Works offline.",
-  "short_name": "Card Games",
+  "short_name": "Kate's Cards",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
