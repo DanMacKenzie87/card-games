@@ -321,7 +321,8 @@ td.out{text-decoration:line-through;opacity:.5}
   </div>
   <div class="helpCard"><h3>Keep it on your phone</h3>
     <p><b>iPhone:</b> open the link in Safari → Share <span class="ico">⬆︎</span> → <b>Add to Home Screen</b> → Add.</p>
-    <p><b>Android:</b> open in Chrome → menu ⋮ → <b>Install app</b> or <b>Add to Home screen</b>.</p>
+    <p><b>Samsung:</b> in Samsung Internet → menu ≡ (bottom right) → <b>Add page to</b> → <b>Home screen</b>.</p>
+    <p><b>Other Android:</b> open in Chrome → menu ⋮ → <b>Install app</b> or <b>Add to Home screen</b>.</p>
     <p>Open it once with signal. After that it works with none: planes, ferries, abroad.</p>
   </div>
   <div class="helpCard"><h3>Tips</h3>
@@ -1064,13 +1065,15 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
   const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   const android=/Android/.test(ua);
+  const samsung=/SamsungBrowser/.test(ua);
+  const MENU3='<span class="ico" style="color:#333;background:#eee">≡</span>';
   const iosOtherBrowser=ios&&/CriOS|FxiOS|EdgiOS/.test(ua);
   const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\/|Snapchat|LinkedInApp|; wv\)/.test(ua)||(ios&&!/Safari/.test(ua));
   const url=location.origin+location.pathname;
   const box=$("#inst"), body=$("#instBody");
   const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);};
   const copyBtn=`<button type="button" class="instBtn gold" id="copyLink">Copy the link</button>`;
-  function wireCopy(){const b=$("#copyLink"); if(b) b.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast("Link copied. Now paste it into "+(ios?"Safari":"Chrome")+"."),()=>prompt("Copy this link:",url));};}
+  function wireCopy(){const b=$("#copyLink"); if(b) b.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast("Link copied. Now paste it into "+(ios?"Safari":"Chrome or Samsung Internet")+"."),()=>prompt("Copy this link:",url));};}
 
   // Offline-ready badge
   if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
@@ -1100,7 +1103,9 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
       <li>Tap <b>Add</b> in the top corner. Done!</li></ol>
       <p class="instNote">Can't see "Add to Home Screen"? You may be inside another app's browser. Tap the compass 🧭 to open in Safari, or copy the link into Safari.</p>${copyBtn}`;
   } else if(android&&inApp){
-    body.innerHTML=`<ol class="instSteps"><li>This page is open inside another app. Tap ${DOTS} and choose <b>Open in Chrome</b> (or "Open in browser").</li><li>Then come back to this box. There'll be a one-tap Install button.</li></ol>${copyBtn}`;
+    body.innerHTML=`<ol class="instSteps"><li>This page is open inside another app. Tap ${DOTS} and choose <b>Open in browser</b> (or "Open in Chrome" / "Open in Samsung Internet").</li><li>Then come back to this box. There'll be a one-tap Install button.</li></ol>${copyBtn}`;
+  } else if(android&&samsung){
+    body.innerHTML=`<ol class="instSteps"><li>Tap the menu ${MENU3} at the <b>bottom right</b> of the screen.</li><li>Tap <b>Add page to</b>, then <b>Home screen</b>. (If you see <b>Install</b> or a ⬇ icon in the address bar, tap that instead.)</li><li>Tap <b>Add</b>. Done!</li></ol>`;
   } else if(android){
     body.innerHTML=`<ol class="instSteps"><li>Tap the menu ${DOTS} at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b> or <b>Add</b>. Done!</li></ol>`;
   } else { return; } // computer: no banner
